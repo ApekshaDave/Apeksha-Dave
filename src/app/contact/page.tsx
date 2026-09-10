@@ -1,8 +1,9 @@
-import { Mail, Github, Linkedin, Twitter, MapPin } from 'lucide-react';
+import { Mail, Github, Linkedin, MapPin } from 'lucide-react';
 
 export const metadata = {
   title: 'Contact — Apeksha Dave',
-  description: 'Get in touch with Apeksha Dave for AI research collaborations, startup inquiries, or community workshops.',
+  description:
+    'Get in touch with Apeksha Dave for AI research collaborations, startup inquiries with Saola AI Labs LLP, or internship opportunities.',
 };
 
 export default function ContactPage() {
@@ -16,9 +17,9 @@ export default function ContactPage() {
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-stone-900 dark:text-stone-100">
           Let&apos;s Connect
         </h1>
-        <p className="text-stone-600 dark:text-stone-300 text-base max-w-xl">
-          Whether you&apos;re interested in AI product collaborations with Saolla AI Labs, 
-          workshop invites, or cybersecurity discussions—I&apos;d love to connect.
+        <p className="text-stone-600 dark:text-stone-300 text-base max-w-xl font-sans">
+          Whether you&apos;re interested in AI product collaborations with Saola AI Labs, 
+          internship opportunities, or cybersecurity discussions — I&apos;d love to connect.
         </p>
       </div>
 
@@ -30,36 +31,36 @@ export default function ContactPage() {
             <Mail className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
+            <h2 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
               Direct Email
-            </h3>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-              Best channel for formal requests and collaboration.
+            </h2>
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 font-sans">
+              Best channel for formal requests, internships, and collaboration.
             </p>
           </div>
           <a
-            href="mailto:contact@apekshadave.com"
-            className="inline-block text-sm font-semibold text-navy-700 dark:text-navy-accent hover:underline pt-2"
+            href="mailto:Apekshadave22@gmail.com"
+            className="inline-block text-sm font-semibold text-navy-700 dark:text-navy-accent hover:underline pt-2 font-sans"
           >
-            contact@apekshadave.com
+            Apekshadave22@gmail.com
           </a>
         </div>
 
-        {/* Location & Institution Base Card */}
+        {/* Location & Base Card */}
         <div className="p-6 rounded-2xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] space-y-4 shadow-sm">
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center text-amber-800 dark:text-amber-300">
             <MapPin className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
+            <h2 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">
               Campus & Base
-            </h3>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-              BIT Mesra, Jaipur Campus & Global AI Jaipur Community.
+            </h2>
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 font-sans">
+              BIT Mesra, Jaipur Campus & Saola AI Labs LLP.
             </p>
           </div>
-          <span className="inline-block text-xs text-stone-600 dark:text-stone-300 pt-2">
-            Jaipur, Rajasthan, India
+          <span className="inline-block text-xs text-stone-600 dark:text-stone-300 pt-2 font-sans">
+            Jaipur, Rajasthan, India / Remote
           </span>
         </div>
       </div>
@@ -67,52 +68,37 @@ export default function ContactPage() {
       {/* Social Networks List */}
       <section className="space-y-6 pt-4">
         <h2 className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-100 border-b border-[#E8E2D8] dark:border-[#2D2D2D] pb-3">
-          Social Profiles & Networks
+          Social Profiles & Links
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a
             href="https://github.com/ApekshaDave"
             target="_blank"
             rel="noreferrer"
-            className="group p-4 rounded-xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] hover:border-navy-700 dark:hover:border-navy-accent transition-colors flex items-center space-x-3"
+            className="group p-5 rounded-xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] hover:border-navy-700 dark:hover:border-navy-accent transition-colors flex items-center space-x-4"
           >
-            <Github className="w-5 h-5 text-stone-700 dark:text-stone-300 group-hover:text-navy-700 dark:group-hover:text-navy-accent transition-colors" />
+            <Github className="w-6 h-6 text-stone-700 dark:text-stone-300 group-hover:text-navy-700 dark:group-hover:text-navy-accent transition-colors" />
             <div>
-              <div className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100">
+              <div className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
                 GitHub
               </div>
-              <div className="text-[11px] text-stone-500">@ApekshaDave</div>
+              <div className="text-xs text-stone-500 font-sans">github.com/ApekshaDave</div>
             </div>
           </a>
 
           <a
-            href="https://www.linkedin.com/in/apeksha-dave-39a339240/"
+            href="https://www.linkedin.com/in/apeksha-dave-39a339240"
             target="_blank"
             rel="noreferrer"
-            className="group p-4 rounded-xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] hover:border-navy-700 dark:hover:border-navy-accent transition-colors flex items-center space-x-3"
+            className="group p-5 rounded-xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] hover:border-navy-700 dark:hover:border-navy-accent transition-colors flex items-center space-x-4"
           >
-            <Linkedin className="w-5 h-5 text-stone-700 dark:text-stone-300 group-hover:text-navy-700 dark:group-hover:text-navy-accent transition-colors" />
+            <Linkedin className="w-6 h-6 text-stone-700 dark:text-stone-300 group-hover:text-navy-700 dark:group-hover:text-navy-accent transition-colors" />
             <div>
-              <div className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100">
+              <div className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
                 LinkedIn
               </div>
-              <div className="text-[11px] text-stone-500">apeksha-dave</div>
-            </div>
-          </a>
-
-          <a
-            href="https://x.com/apekshadave4"
-            target="_blank"
-            rel="noreferrer"
-            className="group p-4 rounded-xl bg-white dark:bg-[#222222] border border-[#E8E2D8] dark:border-[#2D2D2D] hover:border-navy-700 dark:hover:border-navy-accent transition-colors flex items-center space-x-3"
-          >
-            <Twitter className="w-5 h-5 text-stone-700 dark:text-stone-300 group-hover:text-navy-700 dark:group-hover:text-navy-accent transition-colors" />
-            <div>
-              <div className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100">
-                X / Twitter
-              </div>
-              <div className="text-[11px] text-stone-500">@apekshadave4</div>
+              <div className="text-xs text-stone-500 font-sans">linkedin.com/in/apeksha-dave-39a339240</div>
             </div>
           </a>
         </div>
@@ -120,3 +106,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

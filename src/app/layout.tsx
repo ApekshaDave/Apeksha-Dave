@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { Chatbot } from '@/components/Chatbot';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,10 +19,10 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: 'Apeksha Dave — AI/ML Student & Startup Co-Founder',
+  title: 'Apeksha Dave — AI & Data Science Student & Startup Co-Founder',
   description:
-    'Personal blog, portfolio, and research updates of Apeksha Dave. Exploring artificial intelligence, machine learning, and startup ventures.',
-  keywords: ['Apeksha Dave', 'AI', 'Machine Learning', 'Startup Co-founder', 'Blog', 'Portfolio', 'Research'],
+    'Personal portfolio of Apeksha Dave. Co-Founder at Saola AI Labs LLP and AI & Data Science student at BIT Mesra.',
+  keywords: ['Apeksha Dave', 'AI', 'Machine Learning', 'Saola AI Labs', 'Dr. Owl', 'HackDecoded', 'Agent 8', 'Portfolio'],
   authors: [{ name: 'Apeksha Dave' }],
 };
 
@@ -39,6 +40,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <Chatbot />
         </ThemeProvider>
       </body>
     </html>

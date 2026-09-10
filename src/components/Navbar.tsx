@@ -9,8 +9,6 @@ import { Menu, X } from 'lucide-react';
 const navItems = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Updates', path: '/updates' },
   { name: 'Projects', path: '/projects' },
   { name: 'Contact', path: '/contact' },
 ];

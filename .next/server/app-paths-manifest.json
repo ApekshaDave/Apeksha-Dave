@@ -1,8 +1,0 @@
-{
-  "/updates/page": "app/updates/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/page": "app/page.js",
-  "/projects/page": "app/projects/page.js",
-  "/blog/page": "app/blog/page.js",
-  "/about/page": "app/about/page.js"
-}

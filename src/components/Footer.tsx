@@ -10,7 +10,7 @@ export function Footer() {
             Apeksha Dave
           </p>
           <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-            Co-Founder at Saolla AI Labs • AI & Data Science @ BIT Mesra
+            Co-Founder at Saola AI Labs • AI & Data Science @ BIT Mesra
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export function Footer() {
             <Twitter className="w-4 h-4" />
           </a>
           <a
-            href="mailto:contact@apekshadave.com"
+            href="mailto:Apekshadave22@gmail.com"
             className="hover:text-navy-700 dark:hover:text-navy-accent transition-colors"
             aria-label="Email"
           >

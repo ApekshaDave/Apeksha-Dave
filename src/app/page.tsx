@@ -4,17 +4,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Mail,
-  Github,
-  Linkedin,
   ChevronDown,
   Terminal,
-  Sprout,
   Database,
-  Layers,
-  Server,
-  Code2,
-  Sparkles,
 } from 'lucide-react';
 
 function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
@@ -151,9 +143,17 @@ const cornerCards = [
   },
 ];
 
+const stackSummary = [
+  { label: 'Languages', value: 'C, Python, TypeScript' },
+  { label: 'Frontend', value: 'React, Tailwind CSS' },
+  { label: 'Backend', value: 'FastAPI, Next.js, Node.js' },
+  { label: 'Database', value: 'PostgreSQL' },
+  { label: 'Interests', value: 'Artificial Intelligence & Machine Learning' },
+];
+
 export default function HomePage() {
   return (
-    <div className="space-y-20 relative">
+    <div className="space-y-16 relative">
       {/* HERO SECTION */}
       <section className="relative pt-2 md:pt-4 pb-4">
         {/* Subtle decorative grid on left & dots on right */}
@@ -351,13 +351,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BELOW THE FOLD: STRICTLY README DETAILS */}
-      <div id="portfolio-highlights" className="space-y-16 pt-4 scroll-mt-24">
-        {/* About Overview + Profile Pic & Mood Cards */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#E2D4FA] dark:border-[#3A2E54] flex-shrink-0">
+      {/* OPEN, UNBOXED BELOW-THE-FOLD SECTION */}
+      <div id="portfolio-highlights" className="space-y-12 pt-4 scroll-mt-24">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-t border-[#E9E0FA] dark:border-[#2E2442] pt-10">
+          {/* Open editorial text column (no enclosing card box) */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex items-center space-x-3.5">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#D8C7FC] dark:border-[#4B3B6B] flex-shrink-0">
                 <Image
                   src="/images/profile-anya.jpg"
                   alt="Apeksha profile picture"
@@ -366,162 +366,60 @@ export default function HomePage() {
                   sizes="48px"
                 />
               </div>
-              <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
                 Hey, I&apos;m Apeksha! 👋
               </h2>
             </div>
 
-            <div className="space-y-3 text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-              <p>
-                I&apos;m a <strong className="text-[#2E2042] dark:text-white">2nd-year Bachelor&apos;s student in Artificial Intelligence &amp; Data Science</strong>, interested in building things, exploring technology, and understanding how things work behind the scenes.
-              </p>
-              <p className="flex items-start gap-2 px-4 py-3 rounded-2xl bg-[#F4EEFF] dark:bg-[#261D3A] border border-[#E2D4FA] dark:border-[#3A2E54] text-[#4B2E73] dark:text-[#D8C7FC] text-xs sm:text-sm font-medium">
-                <Sprout className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                <span>Currently exploring Backend Development, AI/ML, and Software Engineering.</span>
-              </p>
-              <p className="text-sm font-medium text-[#7D58C9] dark:text-[#C4B5FD]">
-                Always curious, always learning, always building. ✨
-              </p>
-            </div>
+            <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
+              Currently exploring <span className="font-semibold text-[#2E2042] dark:text-white">Backend Development, AI/ML, and Software Engineering</span> — sharing my projects, experiments, practice code, and learning journey along the way.
+            </p>
 
-            <div className="pt-1">
+            {/* Clean unboxed key-value list */}
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-2 text-sm">
+              {stackSummary.map((item) => (
+                <div key={item.label} className="flex flex-col space-y-0.5">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#9B7CE3] dark:text-[#C4B5FD]">
+                    {item.label}
+                  </dt>
+                  <dd className="text-[#2E2042] dark:text-[#F5F0FF] font-medium">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="pt-2">
               <Link
                 href="/about"
                 className="inline-flex items-center space-x-1.5 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
               >
-                <span>More about me &amp; my tech stack</span>
+                <span>More about me &amp; contact</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
-          {/* Cute Side Mood Card using uploaded photos */}
-          <div className="lg:col-span-4 p-5 rounded-3xl bg-gradient-to-br from-[#F4EEFF] via-[#FFF4FA] to-[#FFFFFF] dark:from-[#261D3A] dark:via-[#291B36] dark:to-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="relative aspect-square rounded-2xl overflow-hidden border-2 border-white dark:border-[#362A4F] shadow-sm">
-                <Image
-                  src="/images/cat-bow.jpg"
-                  alt="Cute cat with pink bow"
-                  fill
-                  className="object-cover"
-                  sizes="160px"
-                />
-              </div>
-              <div className="relative aspect-square rounded-2xl overflow-hidden border-2 border-white dark:border-[#362A4F] shadow-sm">
-                <Image
-                  src="/images/chill-cat.jpg"
-                  alt="Cat relaxing on sofa with snacks and pizza"
-                  fill
-                  className="object-cover"
-                  sizes="160px"
-                />
-              </div>
+          {/* Open floating photo pair (no outer card box) */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end gap-4">
+            <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-white dark:border-[#2C2142] shadow-md -rotate-2">
+              <Image
+                src="/images/cat-bow.jpg"
+                alt="Cute cat with pink bow"
+                fill
+                className="object-cover"
+                sizes="176px"
+              />
             </div>
-            <div className="space-y-1">
-              <p className="font-display font-bold text-base text-[#2E2042] dark:text-[#F5F0FF]">
-                Always curious &amp; building ✨
-              </p>
-              <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
-                Maintaining an engineering journey log on GitHub along the way.
-              </p>
+            <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-white dark:border-[#2C2142] shadow-md rotate-2 mt-6">
+              <Image
+                src="/images/chill-cat.jpg"
+                alt="Cat relaxing on sofa with snacks and pizza"
+                fill
+                className="object-cover"
+                sizes="176px"
+              />
             </div>
-          </div>
-        </section>
-
-        {/* Tech Stack Breakdown (Strictly from README) */}
-        <section className="space-y-5">
-          <div className="flex items-center space-x-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-              <Code2 className="w-4 h-4" />
-            </span>
-            <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-              Tech Stack &amp; Interests
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
-                <Terminal className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
-                <h3 className="font-display font-bold text-sm">Languages</h3>
-              </div>
-              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">C, Python, TypeScript</p>
-            </div>
-
-            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
-                <Layers className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
-                <h3 className="font-display font-bold text-sm">Frontend</h3>
-              </div>
-              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">React, Tailwind CSS</p>
-            </div>
-
-            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
-                <Server className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
-                <h3 className="font-display font-bold text-sm">Backend</h3>
-              </div>
-              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">FastAPI, Next.js, Node.js</p>
-            </div>
-
-            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
-                <Database className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
-                <h3 className="font-display font-bold text-sm">Database</h3>
-              </div>
-              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">PostgreSQL</p>
-            </div>
-
-            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
-                <Sparkles className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
-                <h3 className="font-display font-bold text-sm">Interests</h3>
-              </div>
-              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">Artificial Intelligence &amp; Machine Learning</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact CTA Section */}
-        <section className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#EFE8FC] via-[#FAF3FF] to-[#FFF2F8] dark:from-[#261D3A] dark:via-[#231936] dark:to-[#291B33] border border-[#E2D4FA] dark:border-[#3A2E54] space-y-5 shadow-sm">
-          <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#7D58C9] dark:text-[#C4B5FD]">
-              Get In Touch
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-              Always Curious, Always Learning, Always Building ♡
-            </h2>
-            <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-              Check out my GitHub for my projects, experiments, and engineering journey log — or say hi anytime!
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="https://github.com/ApekshaDave"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-xs sm:text-sm font-semibold transition-all shadow-sm"
-            >
-              <Github className="w-4 h-4" />
-              <span>GitHub &amp; Journey Log</span>
-            </a>
-            <a
-              href="mailto:Apekshadave22@gmail.com"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Apekshadave22@gmail.com</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/apeksha-dave-39a339240"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <Linkedin className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
           </div>
         </section>
       </div>

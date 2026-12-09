@@ -8,7 +8,6 @@ import {
   Layers,
   Terminal,
   Heart,
-  Sprout,
   Server,
   Database,
 } from 'lucide-react';
@@ -107,20 +106,6 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Narrative Bio strictly matching README */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-[#1D172B]/90 border border-[#E9E0FA] dark:border-[#32264A] text-[#5A4E6E] dark:text-[#C5BADB] text-base leading-relaxed space-y-4">
-          <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-[#F4EEFF] dark:bg-[#261D3A] border border-[#E2D4FA] dark:border-[#3A2E54] text-[#5C3B88] dark:text-[#D8C7FC] font-medium text-sm">
-            <Sprout className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#7D58C9] dark:text-[#C4B5FD]" />
-            <span>Currently exploring Backend Development, AI/ML, and Software Engineering.</span>
-          </div>
-          <p>
-            This space is where I share my projects, experiments, practice code, and everything I build along my learning journey.
-          </p>
-          <p className="font-semibold text-[#7D58C9] dark:text-[#C4B5FD]">
-            Always curious, always learning, always building. ✨
-          </p>
         </div>
       </section>
 

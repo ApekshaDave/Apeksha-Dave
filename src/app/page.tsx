@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  ChevronDown,
   Terminal,
   Database,
 } from 'lucide-react';
@@ -272,17 +271,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* Centered scroll-down indicator */}
-      <div className="flex justify-center pt-1">
-        <a
-          href="#portfolio-highlights"
-          aria-label="Scroll to more details"
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD] hover:bg-[#EDE4FD] dark:hover:bg-[#261D3A] transition-colors"
-        >
-          <ChevronDown className="w-5 h-5" />
-        </a>
-      </div>
 
       {/* OPEN, UNBOXED BELOW-THE-FOLD SECTION */}
       <div id="portfolio-highlights" className="space-y-12 pt-4 scroll-mt-24">

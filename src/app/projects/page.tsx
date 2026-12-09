@@ -146,27 +146,15 @@ export default function ProjectsPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EFE8FA] dark:border-[#2E2442]">
-                    <div className="flex flex-wrap gap-1.5">
-                      {track.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs px-3 py-0.5 rounded-full bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E8DFFA] dark:border-[#3A2E54] font-medium"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <a
-                      href="https://github.com/ApekshaDave"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#7D58C9] dark:text-[#C4B5FD] hover:underline"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>See repos on GitHub</span>
-                    </a>
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#EFE8FA] dark:border-[#2E2442]">
+                    {track.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs px-3 py-0.5 rounded-full bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E8DFFA] dark:border-[#3A2E54] font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

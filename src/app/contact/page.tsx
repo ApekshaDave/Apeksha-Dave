@@ -4,7 +4,7 @@ import { Mail, Github, Linkedin, Heart } from 'lucide-react';
 export const metadata = {
   title: 'Contact — Apeksha Dave',
   description:
-    'Get in touch with Apeksha Dave — always curious, always learning, always building.',
+    'Connect with Apeksha Dave on Software Engineering, Backend Development, and AI/ML.',
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
             Let&apos;s Connect <span className="text-[#9B7CE3] font-normal">♡</span>
           </h1>
           <p className="text-[#5A4E6E] dark:text-[#C5BADB] text-sm sm:text-base max-w-xl">
-            Always curious, always learning, always building — feel free to reach out or follow my engineering journey on GitHub!
+            Always curious, always learning, always building in Software Engineering &amp; AI — feel free to reach out or follow my engineering journey on GitHub!
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export default function ContactPage() {
               Direct Email
             </h2>
             <p className="text-xs text-[#695B82] dark:text-[#B6ABD0] mt-1">
-              Say hi or reach out about projects and collaborations.
+              Say hi or reach out about Software Engineering &amp; AI projects.
             </p>
           </div>
           <a

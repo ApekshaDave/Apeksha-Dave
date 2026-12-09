@@ -4,7 +4,7 @@ import { BookOpen, CalendarClock, Sparkles, ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Blog — Apeksha Dave',
-  description: 'Coming soon — a new blog post every month on AI/ML, maths, coding, and building projects by Apeksha Dave.',
+  description: 'Coming soon — a new blog post every month on Software Engineering, Backend Development, AI/ML, and building projects by Apeksha Dave.',
 };
 
 export default function BlogPage() {
@@ -21,7 +21,7 @@ export default function BlogPage() {
             Apeksha&apos;s Blog <span className="text-[#9B7CE3] font-normal">♡</span>
           </h1>
           <p className="text-[#5A4E6E] dark:text-[#C5BADB] text-sm sm:text-base max-w-xl">
-            Notes on AI &amp; Data Science, maths, building projects, and learning in public.
+            Notes on Software Engineering, Backend Development, AI/ML, and learning in public.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function BlogPage() {
             Coming Soon — A New Blog Post Every Month ♡
           </h2>
           <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-            I&apos;m currently writing and putting together my first set of posts. Check back every month for a fresh article on AI systems, maths, coding experiments, and dev stories!
+            I&apos;m currently writing and putting together my first set of posts. Check back every month for a fresh article on Software Engineering, Backend systems, AI/ML, and dev stories!
           </p>
         </div>
 

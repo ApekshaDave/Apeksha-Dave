@@ -22,7 +22,7 @@ export const metadata = {
 const offClockGallery = [
   {
     title: 'Lock-in Study Mode ♡',
-    caption: 'Maths, AI/ML & understanding how things work.',
+    caption: 'AI/ML, Software Engineering & understanding how systems work.',
     image: '/images/study-anya.jpg',
     alt: 'Anya cramming intensely in a notebook',
   },
@@ -39,8 +39,8 @@ const offClockGallery = [
     alt: 'Anya fast asleep hugging Mr. Chimera',
   },
   {
-    title: 'Gaming & Snacks ♡',
-    caption: 'Pizza, chips, iced coffee & zero-stress lounging.',
+    title: 'Late-Night Builds ♡',
+    caption: 'Pizza, chips, iced coffee & shipping code.',
     image: '/images/chill-cat.jpg',
     alt: 'Cat relaxing on sofa with phone, chips, pizza and iced drink',
   },
@@ -222,6 +222,49 @@ export default function AboutPage() {
               Artificial Intelligence &amp; Machine Learning
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Contact CTA Section */}
+      <section className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#EFE8FC] via-[#FAF3FF] to-[#FFF2F8] dark:from-[#261D3A] dark:via-[#231936] dark:to-[#291B33] border border-[#E2D4FA] dark:border-[#3A2E54] space-y-5 shadow-sm">
+        <div className="space-y-2 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#7D58C9] dark:text-[#C4B5FD]">
+            Contact
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
+            Let&apos;s Connect ♡
+          </h2>
+          <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
+            Interested in Software Engineering, Backend Development, or AI/ML? Reach out or check out my engineering journey log on GitHub!
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="mailto:Apekshadave22@gmail.com"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-xs sm:text-sm font-semibold transition-all shadow-sm"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Apekshadave22@gmail.com</span>
+          </a>
+          <a
+            href="https://github.com/ApekshaDave"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
+          >
+            <Github className="w-4 h-4" />
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/apeksha-dave-39a339240"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
+          >
+            <Linkedin className="w-4 h-4" />
+            <span>LinkedIn</span>
+          </a>
         </div>
       </section>
     </div>

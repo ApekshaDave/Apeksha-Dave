@@ -10,37 +10,55 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: {
-          50: '#FDFBF7',
-          100: '#FAF7F2',
-          200: '#F2ECE1',
-          300: '#E5DCB',
-          400: '#D5C7B2',
+        lavender: {
+          50: '#FAF8FF',
+          100: '#F3EEFF',
+          200: '#E9DFFE',
+          300: '#D8C7FC',
+          400: '#B89CF8',
+          500: '#9B7CE3',
+          600: '#7D58C9',
+          700: '#5C3B88',
+          800: '#472C6B',
+          900: '#2E2042',
         },
-        charcoal: {
-          50: '#F5F5F5',
-          100: '#E5E5E5',
-          800: '#2A2A2A',
-          900: '#1C1C1C',
-          950: '#1A1A1A',
+        blush: {
+          50: '#FFF7FA',
+          100: '#FFEBF3',
+          200: '#FAD6E5',
+          400: '#F29BC0',
         },
-        navy: {
-          50: '#F0F4FA',
-          100: '#D9E3F3',
-          500: '#2A4376',
-          700: '#1B2A4A',
-          800: '#131E35',
-          900: '#0B1220',
-          accent: '#4B72B2',
+        plum: {
+          50: '#F8F5FC',
+          100: '#EFE8FA',
+          700: '#5C3B88',
+          800: '#442A68',
+          900: '#2E2042',
+          950: '#161021',
         },
       },
       fontFamily: {
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace'],
+      },
+      keyframes: {
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
+        blinkCursor: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
+      },
+      animation: {
+        floatSlow: 'floatSlow 4.5s ease-in-out infinite',
+        blinkCursor: 'blinkCursor 1.1s step-end infinite',
       },
     },
   },
   plugins: [
     require('@tailwindcss/typography'),
   ],
-}
+};

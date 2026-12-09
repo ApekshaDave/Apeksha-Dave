@@ -14,7 +14,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-8 h-8 rounded-full border border-stone-300 dark:border-stone-700 opacity-0" />
+      <div className="w-10 h-10 rounded-full bg-[#EFE9FC] dark:bg-[#271F3A] opacity-60" />
     );
   }
 
@@ -23,14 +23,14 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="p-2 rounded-full text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors border border-stone-200 dark:border-stone-800 focus:outline-none focus:ring-1 focus:ring-navy-700 dark:focus:ring-navy-accent"
+      className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EFE9FC] hover:bg-[#E4D8FA] dark:bg-[#271F3A] dark:hover:bg-[#352A4E] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E4D9FA] dark:border-[#3A2E54] transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-lavender-400"
       aria-label="Toggle Theme"
       title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
     >
       {isDark ? (
         <Sun className="w-4 h-4 text-amber-300 transition-transform duration-200 hover:rotate-45" />
       ) : (
-        <Moon className="w-4 h-4 text-navy-700 transition-transform duration-200 hover:-rotate-12" />
+        <Moon className="w-4 h-4 fill-[#4C3570] text-[#4C3570] transition-transform duration-200 hover:-rotate-12" />
       )}
     </button>
   );

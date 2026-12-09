@@ -2,7 +2,7 @@ import { getPostBySlug, getAllPosts } from '@/lib/blog';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 
 interface PostPageProps {
   params: {
@@ -35,12 +35,12 @@ export default function PostDetailPage({ params }: PostPageProps) {
   }
 
   return (
-    <article className="max-w-3xl mx-auto space-y-8">
+    <article className="max-w-3xl mx-auto space-y-8 p-6 sm:p-10 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm">
       {/* Back Link */}
       <div>
         <Link
           href="/blog"
-          className="inline-flex items-center space-x-2 text-xs font-semibold text-stone-500 hover:text-navy-700 dark:hover:text-navy-accent transition-colors"
+          className="inline-flex items-center space-x-2 text-xs font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to all posts</span>
@@ -48,8 +48,8 @@ export default function PostDetailPage({ params }: PostPageProps) {
       </div>
 
       {/* Header */}
-      <header className="space-y-4 border-b border-[#E8E2D8] dark:border-[#2D2D2D] pb-8">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 dark:text-stone-400">
+      <header className="space-y-4 border-b border-[#EFE8FA] dark:border-[#2E2442] pb-8">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#7B6B96] dark:text-[#A99BC8]">
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
             <time>{post.date}</time>
@@ -61,11 +61,11 @@ export default function PostDetailPage({ params }: PostPageProps) {
           </span>
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-stone-100 leading-tight">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2E2042] dark:text-[#F5F0FF] leading-tight">
           {post.title}
         </h1>
 
-        <p className="text-lg text-stone-600 dark:text-stone-300 leading-relaxed font-sans pt-2">
+        <p className="text-base sm:text-lg text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed pt-1">
           {post.excerpt}
         </p>
 
@@ -73,7 +73,7 @@ export default function PostDetailPage({ params }: PostPageProps) {
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full text-xs font-medium bg-[#F0EAE1] dark:bg-[#2D2D2D] text-stone-700 dark:text-stone-300"
+              className="px-3 py-1 rounded-full text-xs font-semibold bg-[#EFE8FC] dark:bg-[#2A2040] text-[#5C3B88] dark:text-[#D8C7FC]"
             >
               {tag}
             </span>
@@ -82,16 +82,16 @@ export default function PostDetailPage({ params }: PostPageProps) {
       </header>
 
       {/* MDX Body Content */}
-      <div className="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-bold prose-a:text-navy-700 dark:prose-a:text-navy-accent prose-code:bg-stone-200 dark:prose-code:bg-stone-800 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-img:rounded-xl">
+      <div className="prose prose-stone dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-[#2E2042] dark:prose-headings:text-[#F5F0FF] prose-a:text-[#7D58C9] dark:prose-a:text-[#C4B5FD] prose-code:bg-[#F3EEFF] dark:prose-code:bg-[#2A2040] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-img:rounded-2xl">
         <MDXRemote source={post.content} />
       </div>
 
       {/* Post Footer */}
-      <footer className="pt-8 border-t border-[#E8E2D8] dark:border-[#2D2D2D] flex items-center justify-between text-xs text-stone-500">
-        <span>Written by Apeksha Dave</span>
+      <footer className="pt-8 border-t border-[#EFE8FA] dark:border-[#2E2442] flex items-center justify-between text-xs text-[#7B6B96] dark:text-[#A99BC8]">
+        <span>Written by Apeksha Dave ♡</span>
         <Link
           href="/blog"
-          className="text-navy-700 dark:text-navy-accent font-semibold hover:underline"
+          className="text-[#5C3B88] dark:text-[#C4B5FD] font-semibold hover:underline"
         >
           ← Explore more articles
         </Link>

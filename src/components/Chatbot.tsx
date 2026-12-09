@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles, Bot, User, RefreshCw } from 'lucide-react';
+import Image from 'next/image';
+import { X, Send, User } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -23,7 +24,7 @@ export function Chatbot() {
     {
       id: 'welcome',
       sender: 'bot',
-      text: "Hi! 👋 I'm Moon, Apeksha's AI Assistant. Ask me anything about her projects, startup (Saola AI Labs), skills, education, or internship availability!",
+      text: "Hi! ♡ I'm Moon, Apeksha's AI Assistant. Ask me anything about her projects, startup (Saola AI Labs), skills, education, or internship availability!",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -91,51 +92,64 @@ export function Chatbot() {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 flex items-center space-x-2 px-4 py-3 rounded-full bg-navy-700 dark:bg-navy-accent text-white dark:text-stone-950 font-semibold shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 group border border-white/20"
+        className="fixed bottom-6 right-6 z-50 flex items-center space-x-2.5 pl-2 pr-4 py-2 rounded-full bg-[#5C3B88] hover:bg-[#4B2E73] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] font-semibold shadow-xl shadow-lavender-500/25 hover:scale-105 active:scale-95 transition-all duration-200 border border-white/25"
         aria-label="Ask Moon AI"
       >
-        <div className="relative">
-          <Bot className="w-5 h-5" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-navy-700 dark:border-navy-accent animate-pulse" />
+        <div className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white/70 dark:border-[#14101D]/40">
+          <Image
+            src="/images/cat-bow.jpg"
+            alt="Moon AI Mascot"
+            fill
+            className="object-cover"
+            sizes="32px"
+          />
+          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#5C3B88]" />
         </div>
-        <span className="text-xs font-serif font-bold tracking-wide">Ask Moon 🌙</span>
+        <span className="text-xs font-display font-bold tracking-wide">Ask Moon 🌙</span>
       </button>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-22 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 h-[500px] max-h-[80vh] z-50 flex flex-col rounded-2xl bg-white dark:bg-[#1E1E1E] border border-[#E8E2D8] dark:border-[#333333] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 font-sans">
+        <div className="fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 h-[500px] max-h-[80vh] z-50 flex flex-col rounded-3xl bg-white dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#34284D] shadow-2xl shadow-lavender-500/20 overflow-hidden font-sans">
           {/* Header */}
-          <div className="p-4 bg-[#F0EAE1] dark:bg-[#262626] border-b border-[#E5DCB] dark:border-[#333333] flex items-center justify-between">
+          <div className="p-4 bg-gradient-to-r from-[#F3ECFF] to-[#FFF2F8] dark:from-[#261D3A] dark:to-[#2D1F3C] border-b border-[#E9E0FA] dark:border-[#34284D] flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-navy-700 dark:bg-navy-accent flex items-center justify-center text-white dark:text-stone-950">
-                <Sparkles className="w-4 h-4" />
+              <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#9B7CE3] flex-shrink-0">
+                <Image
+                  src="/images/cat-bow.jpg"
+                  alt="Moon"
+                  fill
+                  className="object-cover"
+                  sizes="36px"
+                />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100 flex items-center space-x-1.5">
-                  <span>Moon — AI Assistant 🌙</span>
+                <h3 className="font-display font-bold text-sm text-[#2E2042] dark:text-[#F5F0FF] flex items-center space-x-1.5">
+                  <span>Moon — AI Assistant ♡</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 </h3>
-                <p className="text-[11px] text-stone-600 dark:text-stone-400">
-                  Ask about projects, skills & bio
+                <p className="text-[11px] text-[#695B82] dark:text-[#B6ABD0]">
+                  Ask about projects, skills &amp; bio
                 </p>
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 dark:hover:text-white hover:bg-stone-200/50 dark:hover:bg-stone-800 transition-colors"
+              className="p-1.5 rounded-full text-[#695B82] hover:text-[#2E2042] dark:text-[#B6ABD0] dark:hover:text-white hover:bg-white/60 dark:hover:bg-[#34284D] transition-colors"
+              aria-label="Close chat"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Quick Prompt Chips */}
-          <div className="p-2.5 bg-[#FAF7F2] dark:bg-[#222222] border-b border-[#E8E2D8] dark:border-[#2D2D2D] flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
+          <div className="p-2.5 bg-[#FAF8FF] dark:bg-[#181224] border-b border-[#E9E0FA] dark:border-[#2E2442] flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
             {QUICK_PROMPTS.map((prompt, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(prompt)}
-                className="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-navy-700 dark:hover:border-navy-accent hover:text-navy-700 dark:hover:text-navy-accent transition-colors flex-shrink-0"
+                className="whitespace-nowrap text-[11px] font-medium px-3 py-1 rounded-full bg-white dark:bg-[#261D3A] border border-[#E4D9FA] dark:border-[#3A2E54] text-[#4C3570] dark:text-[#D8C7FC] hover:bg-[#EDE4FD] dark:hover:bg-[#34284D] transition-colors flex-shrink-0"
               >
                 {prompt}
               </button>
@@ -143,7 +157,7 @@ export function Chatbot() {
           </div>
 
           {/* Messages Container */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#FCFAF7] dark:bg-[#1A1A1A]">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#FCF9FF] dark:bg-[#14101D]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -151,21 +165,27 @@ export function Chatbot() {
                   msg.sender === 'user' ? 'flex-row-reverse space-x-reverse' : ''
                 }`}
               >
-                <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs ${
-                    msg.sender === 'user'
-                      ? 'bg-stone-300 dark:bg-stone-700 text-stone-800 dark:text-stone-200'
-                      : 'bg-navy-700 dark:bg-navy-accent text-white dark:text-stone-950'
-                  }`}
-                >
-                  {msg.sender === 'user' ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
-                </div>
+                {msg.sender === 'user' ? (
+                  <div className="w-7 h-7 rounded-full bg-[#EAE0FA] dark:bg-[#2E2442] text-[#5C3B88] dark:text-[#D8C7FC] flex items-center justify-center flex-shrink-0">
+                    <User className="w-3.5 h-3.5" />
+                  </div>
+                ) : (
+                  <div className="relative w-7 h-7 rounded-full overflow-hidden border border-[#C4B5FD] flex-shrink-0">
+                    <Image
+                      src="/images/cat-bow.jpg"
+                      alt="Moon"
+                      fill
+                      className="object-cover"
+                      sizes="28px"
+                    />
+                  </div>
+                )}
 
                 <div
                   className={`max-w-[80%] p-3 rounded-2xl text-xs leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-navy-700 text-white dark:bg-navy-accent dark:text-stone-950 rounded-tr-none'
-                      : 'bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700 shadow-sm rounded-tl-none'
+                      ? 'bg-[#5C3B88] text-white dark:bg-[#9B7CE3] dark:text-[#14101D] rounded-tr-none'
+                      : 'bg-white dark:bg-[#221A33] text-[#2E2042] dark:text-[#F5F0FF] border border-[#EAE0FA] dark:border-[#34284D] shadow-sm rounded-tl-none'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
@@ -176,13 +196,19 @@ export function Chatbot() {
 
             {isTyping && (
               <div className="flex items-center space-x-2">
-                <div className="w-6 h-6 rounded-full bg-navy-700 dark:bg-navy-accent text-white dark:text-stone-950 flex items-center justify-center">
-                  <Bot className="w-3.5 h-3.5" />
+                <div className="relative w-7 h-7 rounded-full overflow-hidden border border-[#C4B5FD] flex-shrink-0">
+                  <Image
+                    src="/images/cat-bow.jpg"
+                    alt="Moon"
+                    fill
+                    className="object-cover"
+                    sizes="28px"
+                  />
                 </div>
-                <div className="p-3 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center space-x-1.5 rounded-tl-none">
-                  <span className="w-1.5 h-1.5 rounded-full bg-navy-700 dark:bg-navy-accent animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-navy-700 dark:bg-navy-accent animate-bounce [animation-delay:0.2s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-navy-700 dark:bg-navy-accent animate-bounce [animation-delay:0.4s]" />
+                <div className="p-3 rounded-2xl bg-white dark:bg-[#221A33] border border-[#EAE0FA] dark:border-[#34284D] flex items-center space-x-1.5 rounded-tl-none">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9B7CE3] animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9B7CE3] animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9B7CE3] animate-bounce [animation-delay:0.4s]" />
                 </div>
               </div>
             )}
@@ -196,19 +222,20 @@ export function Chatbot() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 bg-white dark:bg-[#222222] border-t border-[#E8E2D8] dark:border-[#333333] flex items-center space-x-2"
+            className="p-3 bg-white dark:bg-[#1D172B] border-t border-[#E9E0FA] dark:border-[#34284D] flex items-center space-x-2"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about Apeksha's work..."
-              className="flex-1 px-3.5 py-2 text-xs rounded-xl bg-[#FAF7F2] dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:border-navy-700 dark:focus:border-navy-accent font-sans"
+              className="flex-1 px-4 py-2 text-xs rounded-full bg-[#F8F5FF] dark:bg-[#261D3A] border border-[#E4D9FA] dark:border-[#3A2E54] text-[#2E2042] dark:text-[#F5F0FF] placeholder-[#8E7FA8] focus:outline-none focus:border-[#9B7CE3] font-sans"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="p-2 rounded-xl bg-navy-700 text-white dark:bg-navy-accent dark:text-stone-950 disabled:opacity-40 hover:opacity-90 transition-opacity flex-shrink-0"
+              className="p-2.5 rounded-full bg-[#5C3B88] text-white dark:bg-[#9B7CE3] dark:text-[#14101D] disabled:opacity-40 hover:opacity-90 transition-opacity flex-shrink-0"
+              aria-label="Send message"
             >
               <Send className="w-3.5 h-3.5" />
             </button>

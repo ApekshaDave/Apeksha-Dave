@@ -4,14 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  GraduationCap,
-  Award,
   Mail,
   Github,
   Linkedin,
-  CheckCircle2,
   ChevronDown,
   Terminal,
+  Sprout,
+  Database,
+  Layers,
+  Server,
+  Code2,
+  Sparkles,
 } from 'lucide-react';
 
 function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
@@ -34,6 +37,14 @@ function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
 
 const techStack = [
   {
+    name: 'C',
+    icon: (
+      <span className="w-4 h-4 rounded-full bg-[#5C6BC0] text-white text-[10px] font-bold flex items-center justify-center">
+        C
+      </span>
+    ),
+  },
+  {
     name: 'Python',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
@@ -45,26 +56,6 @@ const techStack = [
           fill="#FFD43B"
           d="M12.1 22c4.5 0 4.2-1.9 4.2-1.9l-.01-2h-4.3v-.6h5.9s3.1.3 3.1-4.1c0-4.4-2.7-4.2-2.7-4.2h-1.6v2s.1 2.7-2.7 2.7H9.4s-2.6 0-2.6 2.5v3.2S6.4 22 12.1 22zm2.5-1.4c-.5 0-.8-.4-.8-.8s.4-.8.8-.8.8.4.8.8-.4.8-.8.8z"
         />
-      </svg>
-    ),
-  },
-  {
-    name: 'FastAPI',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#05998B" />
-        <path fill="#fff" d="M12.7 5.5L7.5 13h4.2l-.4 5.5L16.5 11h-4.2l.4-5.5z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'React',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <circle cx="12" cy="12" r="2.1" fill="#38BDF8" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
       </svg>
     ),
   },
@@ -81,6 +72,17 @@ const techStack = [
     ),
   },
   {
+    name: 'React',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.1" fill="#38BDF8" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" fill="none" stroke="#38BDF8" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
     name: 'Tailwind CSS',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
@@ -92,10 +94,33 @@ const techStack = [
     ),
   },
   {
-    name: 'Git & GitHub',
+    name: 'FastAPI',
     icon: (
-      <Github className="w-4 h-4 text-[#2E2042] dark:text-[#F5F0FF]" />
+      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#05998B" />
+        <path fill="#fff" d="M12.7 5.5L7.5 13h4.2l-.4 5.5L16.5 11h-4.2l.4-5.5z" />
+      </svg>
     ),
+  },
+  {
+    name: 'Next.js',
+    icon: (
+      <span className="w-4 h-4 rounded-full bg-[#2E2042] dark:bg-[#F5F0FF] text-white dark:text-[#14101D] text-[10px] font-bold flex items-center justify-center">
+        N
+      </span>
+    ),
+  },
+  {
+    name: 'Node.js',
+    icon: (
+      <span className="w-4 h-4 rounded-full bg-[#339933] text-white text-[9px] font-bold flex items-center justify-center">
+        JS
+      </span>
+    ),
+  },
+  {
+    name: 'PostgreSQL',
+    icon: <Database className="w-4 h-4 text-[#336791]" />,
   },
 ];
 
@@ -162,7 +187,7 @@ export default function HomePage() {
             </div>
 
             <p className="text-base sm:text-lg text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed max-w-lg font-sans">
-              A developer, AI &amp; DS student, maths lover, gamer and a professional overthinker.
+              Hey, I&apos;m Apeksha! I&apos;m a 2nd-year Bachelor&apos;s student in Artificial Intelligence &amp; Data Science, interested in building things, exploring technology, and understanding how things work behind the scenes.
             </p>
 
             {/* CTA Buttons */}
@@ -212,7 +237,6 @@ export default function HomePage() {
                     <br />
                     lock in !! <span className="text-[#7D58C9] dark:text-[#C4B5FD]">♡</span>
                   </p>
-                  {/* Bubble tail */}
                   <span className="absolute -bottom-2 right-7 w-4 h-4 bg-white dark:bg-[#231B36] border-r-2 border-b-2 border-[#2E2042] dark:border-[#C4B5FD] rotate-45" />
                 </div>
               </div>
@@ -245,7 +269,6 @@ export default function HomePage() {
                     </span>
                   </div>
                 </div>
-                {/* Cursor pointer icon */}
                 <svg
                   viewBox="0 0 24 24"
                   className="w-5 h-5 absolute -bottom-2.5 -right-2 drop-shadow"
@@ -272,11 +295,11 @@ export default function HomePage() {
           <span>My Tech Stack</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {techStack.map((tech) => (
             <div
               key={tech.name}
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] hover:-translate-y-0.5 transition-all"
             >
               {tech.icon}
               <span>{tech.name}</span>
@@ -293,7 +316,6 @@ export default function HomePage() {
               key={card.title}
               className={`relative flex items-center gap-4 p-4 rounded-3xl bg-gradient-to-br ${card.gradient} border border-[#E9E0FA] dark:border-[#32264A] shadow-sm`}
             >
-              {/* Left Thumbnail */}
               <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white dark:border-[#362A4F] shadow-sm">
                 <Image
                   src={card.image}
@@ -304,7 +326,6 @@ export default function HomePage() {
                 />
               </div>
 
-              {/* Right Text */}
               <div className="flex-1 min-w-0 pr-1 space-y-1.5">
                 <h2 className="font-display text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] flex items-center gap-1.5">
                   <span>{card.title}</span>
@@ -322,7 +343,7 @@ export default function HomePage() {
         <div className="flex justify-center pt-1">
           <a
             href="#portfolio-highlights"
-            aria-label="Scroll to portfolio sections"
+            aria-label="Scroll to more details"
             className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD] hover:bg-[#EDE4FD] dark:hover:bg-[#261D3A] transition-colors"
           >
             <ChevronDown className="w-5 h-5" />
@@ -330,7 +351,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BELOW THE FOLD: PORTFOLIO DETAILS */}
+      {/* BELOW THE FOLD: STRICTLY README DETAILS */}
       <div id="portfolio-highlights" className="space-y-16 pt-4 scroll-mt-24">
         {/* About Overview + Profile Pic & Mood Cards */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -346,19 +367,20 @@ export default function HomePage() {
                 />
               </div>
               <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-                About Me ♡
+                Hey, I&apos;m Apeksha! 👋
               </h2>
             </div>
 
             <div className="space-y-3 text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
               <p>
-                Hi, I&apos;m <strong className="text-[#2E2042] dark:text-white">Apeksha Dave</strong> — a second-year B.Sc. AI &amp; Data Science student, developer, maths lover, and builder.
+                I&apos;m a <strong className="text-[#2E2042] dark:text-white">2nd-year Bachelor&apos;s student in Artificial Intelligence &amp; Data Science</strong>, interested in building things, exploring technology, and understanding how things work behind the scenes.
               </p>
-              <p>
-                I love taking ideas from a blank repo to real products people can use — from building full-stack RAG &amp; cybersecurity intelligence platforms end-to-end to leading hackathon teams and exploring new AI agent architectures.
+              <p className="flex items-start gap-2 px-4 py-3 rounded-2xl bg-[#F4EEFF] dark:bg-[#261D3A] border border-[#E2D4FA] dark:border-[#3A2E54] text-[#4B2E73] dark:text-[#D8C7FC] text-xs sm:text-sm font-medium">
+                <Sprout className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
+                <span>Currently exploring Backend Development, AI/ML, and Software Engineering.</span>
               </p>
-              <p className="px-4 py-3 rounded-2xl bg-[#F4EEFF] dark:bg-[#261D3A] border border-[#E2D4FA] dark:border-[#3A2E54] text-[#4B2E73] dark:text-[#D8C7FC] text-xs sm:text-sm font-medium">
-                Currently open to AI &amp; full-stack engineering internships where I can ship high-impact systems!
+              <p className="text-sm font-medium text-[#7D58C9] dark:text-[#C4B5FD]">
+                Always curious, always learning, always building. ✨
               </p>
             </div>
 
@@ -367,7 +389,7 @@ export default function HomePage() {
                 href="/about"
                 className="inline-flex items-center space-x-1.5 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
               >
-                <span>Read more about my background &amp; vibes</span>
+                <span>More about me &amp; my tech stack</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -397,108 +419,68 @@ export default function HomePage() {
             </div>
             <div className="space-y-1">
               <p className="font-display font-bold text-base text-[#2E2042] dark:text-[#F5F0FF]">
-                Currently: Locked in &amp; caffeinated ☕
+                Always curious &amp; building ✨
               </p>
               <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
-                Building AI security agents by day, solving maths &amp; gaming with snacks by night.
+                Maintaining an engineering journey log on GitHub along the way.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Education & Achievements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-                <GraduationCap className="w-4 h-4" />
-              </span>
-              <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-                Education
-              </h2>
-            </div>
+        {/* Tech Stack Breakdown (Strictly from README) */}
+        <section className="space-y-5">
+          <div className="flex items-center space-x-2.5">
+            <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
+              <Code2 className="w-4 h-4" />
+            </span>
+            <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
+              Tech Stack &amp; Interests
+            </h2>
+          </div>
 
-            <div className="space-y-4">
-              <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display font-bold text-base text-[#2E2042] dark:text-[#F5F0FF]">
-                    B.Sc. Artificial Intelligence &amp; Data Science
-                  </h3>
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EFE8FC] dark:bg-[#2A2040] text-[#5C3B88] dark:text-[#D8C7FC]">
-                    Aug 2023 – Present
-                  </span>
-                </div>
-                <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
-                  Sem 1 SGPA: 8.6 · Sem 2 SGPA: 7.92
-                </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
+                <Terminal className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
+                <h3 className="font-display font-bold text-sm">Languages</h3>
               </div>
+              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">C, Python, TypeScript</p>
+            </div>
 
-              <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display font-bold text-base text-[#2E2042] dark:text-[#F5F0FF]">
-                    AI/ML Industry Programme
-                  </h3>
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF0F6] dark:bg-[#352038] text-[#9D3B72] dark:text-[#F5A8D0]">
-                    Jan 2026 – Present
-                  </span>
-                </div>
-                <p className="text-xs font-semibold text-[#7D58C9] dark:text-[#C4B5FD]">
-                  IIT Roorkee
-                </p>
-                <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
-                  6-month industry-aligned programme covering advanced ML, deep learning architectures, and production deployment pipelines
-                </p>
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
+                <Layers className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
+                <h3 className="font-display font-bold text-sm">Frontend</h3>
               </div>
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-                <Award className="w-4 h-4" />
-              </span>
-              <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-                Achievements
-              </h2>
+              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">React, Tailwind CSS</p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm space-y-4">
-              <ul className="text-xs sm:text-sm text-[#5A4E6E] dark:text-[#C5BADB] space-y-3">
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                  <span><strong className="text-[#2E2042] dark:text-white">228+ GitHub contributions</strong> to date across personal and engineering codebases.</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                  <span>Shipped <strong className="text-[#2E2042] dark:text-white">HackDecoded</strong> as a live public product with a Product Hunt launch.</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                  <span>Building <strong className="text-[#2E2042] dark:text-white">Agent 8</strong>, the first of a planned 40-agent AI cybersecurity roadmap.</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                  <span>Led a hackathon team (<strong className="text-[#2E2042] dark:text-white">GDG × Hack2Skill</strong>) to a live demo.</span>
-                </li>
-              </ul>
-
-              <div className="flex items-center gap-3 pt-2 border-t border-[#EFE8FA] dark:border-[#2E2442]">
-                <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-[#E2D4FA] dark:border-[#3A2E54] flex-shrink-0">
-                  <Image
-                    src="/images/profile-anya.jpg"
-                    alt="Locked in mascot"
-                    fill
-                    className="object-cover"
-                    sizes="48px"
-                  />
-                </div>
-                <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
-                  Always learning, shipping, and debugging one more feature. ♡
-                </p>
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
+                <Server className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
+                <h3 className="font-display font-bold text-sm">Backend</h3>
               </div>
+              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">FastAPI, Next.js, Node.js</p>
             </div>
-          </section>
-        </div>
+
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
+                <Database className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
+                <h3 className="font-display font-bold text-sm">Database</h3>
+              </div>
+              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">PostgreSQL</p>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-2 shadow-sm">
+              <div className="flex items-center space-x-2 text-[#2E2042] dark:text-[#F5F0FF]">
+                <Sparkles className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" />
+                <h3 className="font-display font-bold text-sm">Interests</h3>
+              </div>
+              <p className="text-xs text-[#5A4E6E] dark:text-[#C5BADB]">Artificial Intelligence &amp; Machine Learning</p>
+            </div>
+          </div>
+        </section>
 
         {/* Contact CTA Section */}
         <section className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#EFE8FC] via-[#FAF3FF] to-[#FFF2F8] dark:from-[#261D3A] dark:via-[#231936] dark:to-[#291B33] border border-[#E2D4FA] dark:border-[#3A2E54] space-y-5 shadow-sm">
@@ -507,29 +489,29 @@ export default function HomePage() {
               Get In Touch
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-              Let&apos;s Build Something Impactful Together ♡
+              Always Curious, Always Learning, Always Building ♡
             </h2>
             <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-              I&apos;m currently open to internships and collaborations in AI, full-stack engineering, and cybersecurity.
+              Check out my GitHub for my projects, experiments, and engineering journey log — or say hi anytime!
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="mailto:Apekshadave22@gmail.com"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-xs sm:text-sm font-semibold transition-all shadow-sm"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Apekshadave22@gmail.com</span>
-            </a>
-            <a
               href="https://github.com/ApekshaDave"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-xs sm:text-sm font-semibold transition-all shadow-sm"
             >
               <Github className="w-4 h-4" />
-              <span>GitHub</span>
+              <span>GitHub &amp; Journey Log</span>
+            </a>
+            <a
+              href="mailto:Apekshadave22@gmail.com"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#1D172B] border border-[#D8C7FC] dark:border-[#3E3059] text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#7D58C9] text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Apekshadave22@gmail.com</span>
             </a>
             <a
               href="https://www.linkedin.com/in/apeksha-dave-39a339240"

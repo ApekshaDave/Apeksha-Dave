@@ -63,7 +63,7 @@ export default function BlogPage() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-          {['AI & RAG Systems', 'Maths & Algorithms', 'Dev Logs', 'Cybersecurity Notes'].map((topic) => (
+          {['Backend Development', 'AI & Machine Learning', 'Software Engineering', 'Dev Journey Notes'].map((topic) => (
             <span
               key={topic}
               className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E8DFFA] dark:border-[#3A2E54]"

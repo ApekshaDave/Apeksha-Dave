@@ -5,10 +5,17 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: "Apeksha's Developer Corner ♡ — AI & Data Science Portfolio",
+  title: "Apeksha's Developer Corner ♡",
   description:
-    'Personal corner of Apeksha Dave — Developer, AI & Data Science student, maths lover, gamer, and builder.',
-  keywords: ['Apeksha Dave', 'Developer Corner', 'AI', 'Machine Learning', 'Dr. Owl', 'HackDecoded', 'Agent 8', 'Portfolio'],
+    "2nd-year Bachelor's student in Artificial Intelligence & Data Science. Exploring Backend Development, AI/ML, and Software Engineering — always curious, always learning, always building.",
+  keywords: [
+    'Apeksha Dave',
+    'Developer Corner',
+    'Artificial Intelligence',
+    'Data Science',
+    'Backend Development',
+    'Software Engineering',
+  ],
   authors: [{ name: 'Apeksha Dave' }],
 };
 

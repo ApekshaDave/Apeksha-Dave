@@ -11,7 +11,7 @@ export function Footer() {
             <Heart className="w-3.5 h-3.5 text-[#9B7CE3] fill-[#9B7CE3]" />
           </p>
           <p className="text-xs text-[#706385] dark:text-[#9E91BA] mt-1">
-            Developer · AI &amp; Data Science Student · Builder ♡
+            Always curious, always learning, always building. ✨
           </p>
         </div>
 
@@ -24,9 +24,6 @@ export function Footer() {
           </Link>
           <Link href="/about" className="hover:text-[#5C3B88] dark:hover:text-[#C4B5FD] transition-colors">
             About
-          </Link>
-          <Link href="/updates" className="hover:text-[#5C3B88] dark:hover:text-[#C4B5FD] transition-colors">
-            Updates
           </Link>
           <Link href="/contact" className="hover:text-[#5C3B88] dark:hover:text-[#C4B5FD] transition-colors">
             Contact
@@ -71,7 +68,7 @@ export function Footer() {
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 mt-6 pt-5 border-t border-[#ECE3FB]/60 dark:border-[#281F3A]/60 text-center text-xs text-[#7D6E96] dark:text-[#8E80AE]">
-        © {new Date().getFullYear()} Apeksha Dave • Crafted with caffeine, code &amp; ♡
+        © {new Date().getFullYear()} Apeksha Dave • Crafted with ♡
       </div>
     </footer>
   );

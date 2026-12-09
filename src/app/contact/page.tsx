@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import { Mail, Github, Linkedin, MapPin, Heart } from 'lucide-react';
+import { Mail, Github, Linkedin, Heart } from 'lucide-react';
 
 export const metadata = {
   title: 'Contact — Apeksha Dave',
   description:
-    'Get in touch with Apeksha Dave for AI research collaborations, full-stack projects, or internship opportunities.',
+    'Get in touch with Apeksha Dave — always curious, always learning, always building.',
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
             Let&apos;s Connect <span className="text-[#9B7CE3] font-normal">♡</span>
           </h1>
           <p className="text-[#5A4E6E] dark:text-[#C5BADB] text-sm sm:text-base max-w-xl">
-            Whether you&apos;re interested in AI product collaborations, internship opportunities, or cybersecurity discussions — I&apos;d love to hear from you!
+            Always curious, always learning, always building — feel free to reach out or follow my engineering journey on GitHub!
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export default function ContactPage() {
               Direct Email
             </h2>
             <p className="text-xs text-[#695B82] dark:text-[#B6ABD0] mt-1">
-              Best channel for formal requests, internships, and collaboration.
+              Say hi or reach out about projects and collaborations.
             </p>
           </div>
           <a
@@ -59,22 +59,27 @@ export default function ContactPage() {
           </a>
         </div>
 
-        {/* Location & Base Card */}
+        {/* GitHub Journey Card */}
         <div className="p-6 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-4 shadow-sm">
           <div className="w-11 h-11 rounded-2xl bg-[#FFF0F6] dark:bg-[#352038] flex items-center justify-center text-[#9D3B72] dark:text-[#F5A8D0]">
-            <MapPin className="w-5 h-5" />
+            <Github className="w-5 h-5" />
           </div>
           <div>
             <h2 className="font-display font-bold text-lg text-[#2E2042] dark:text-[#F5F0FF]">
-              Location &amp; Availability
+              GitHub &amp; Journey Log
             </h2>
             <p className="text-xs text-[#695B82] dark:text-[#B6ABD0] mt-1">
-              Open to remote collaborations &amp; internships.
+              Follow my projects, experiments, practice code, and engineering journey log.
             </p>
           </div>
-          <span className="inline-block text-xs font-medium text-[#5A4E6E] dark:text-[#C5BADB] pt-1">
-            Jaipur, Rajasthan, India / Remote
-          </span>
+          <a
+            href="https://github.com/ApekshaDave"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block text-sm font-semibold text-[#7D58C9] dark:text-[#C4B5FD] hover:underline pt-1"
+          >
+            github.com/ApekshaDave
+          </a>
         </div>
       </div>
 

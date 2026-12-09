@@ -3,13 +3,12 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Chatbot } from '@/components/Chatbot';
 
 export const metadata: Metadata = {
   title: "Apeksha's Developer Corner ♡ — AI & Data Science Portfolio",
   description:
-    'Personal corner of Apeksha Dave — Developer, AI & Data Science student at BIT Mesra, Co-Founder at Saola AI Labs LLP, maths lover, gamer, and builder.',
-  keywords: ['Apeksha Dave', 'Developer Corner', 'AI', 'Machine Learning', 'Saola AI Labs', 'Dr. Owl', 'HackDecoded', 'Agent 8', 'Portfolio'],
+    'Personal corner of Apeksha Dave — Developer, AI & Data Science student, maths lover, gamer, and builder.',
+  keywords: ['Apeksha Dave', 'Developer Corner', 'AI', 'Machine Learning', 'Dr. Owl', 'HackDecoded', 'Agent 8', 'Portfolio'],
   authors: [{ name: 'Apeksha Dave' }],
 };
 
@@ -42,7 +41,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <Chatbot />
         </ThemeProvider>
       </body>
     </html>

@@ -4,7 +4,7 @@ import { Mail, Github, Linkedin, MapPin, Heart } from 'lucide-react';
 export const metadata = {
   title: 'Contact — Apeksha Dave',
   description:
-    'Get in touch with Apeksha Dave for AI research collaborations, startup inquiries with Saola AI Labs LLP, or internship opportunities.',
+    'Get in touch with Apeksha Dave for AI research collaborations, full-stack projects, or internship opportunities.',
 };
 
 export default function ContactPage() {
@@ -21,14 +21,14 @@ export default function ContactPage() {
             Let&apos;s Connect <span className="text-[#9B7CE3] font-normal">♡</span>
           </h1>
           <p className="text-[#5A4E6E] dark:text-[#C5BADB] text-sm sm:text-base max-w-xl">
-            Whether you&apos;re interested in AI product collaborations with Saola AI Labs, internship opportunities, or cybersecurity discussions — I&apos;d love to hear from you!
+            Whether you&apos;re interested in AI product collaborations, internship opportunities, or cybersecurity discussions — I&apos;d love to hear from you!
           </p>
         </div>
 
         <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-white dark:border-[#3A2E54] shadow-md flex-shrink-0">
           <Image
-            src="/images/cat-bow.jpg"
-            alt="Cute cat saying hi"
+            src="/images/profile-anya.jpg"
+            alt="Apeksha profile picture"
             fill
             className="object-cover"
             sizes="96px"
@@ -66,10 +66,10 @@ export default function ContactPage() {
           </div>
           <div>
             <h2 className="font-display font-bold text-lg text-[#2E2042] dark:text-[#F5F0FF]">
-              Campus &amp; Base
+              Location &amp; Availability
             </h2>
             <p className="text-xs text-[#695B82] dark:text-[#B6ABD0] mt-1">
-              BIT Mesra, Jaipur Campus &amp; Saola AI Labs LLP.
+              Open to remote collaborations &amp; internships.
             </p>
           </div>
           <span className="inline-block text-xs font-medium text-[#5A4E6E] dark:text-[#C5BADB] pt-1">

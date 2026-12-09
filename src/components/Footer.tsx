@@ -11,7 +11,7 @@ export function Footer() {
             <Heart className="w-3.5 h-3.5 text-[#9B7CE3] fill-[#9B7CE3]" />
           </p>
           <p className="text-xs text-[#706385] dark:text-[#9E91BA] mt-1">
-            Co-Founder at Saola AI Labs LLP • AI & Data Science @ BIT Mesra
+            Developer · AI &amp; Data Science Student · Builder ♡
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export function Footer() {
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 mt-6 pt-5 border-t border-[#ECE3FB]/60 dark:border-[#281F3A]/60 text-center text-xs text-[#7D6E96] dark:text-[#8E80AE]">
-        © {new Date().getFullYear()} Apeksha Dave • Crafted with caffeine, code & ♡
+        © {new Date().getFullYear()} Apeksha Dave • Crafted with caffeine, code &amp; ♡
       </div>
     </footer>
   );

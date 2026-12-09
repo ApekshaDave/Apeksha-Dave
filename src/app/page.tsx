@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Briefcase,
   GraduationCap,
   Award,
   Code2,
@@ -110,7 +109,6 @@ const cornerCards = [
     description: 'Learn, build, solve and get better.',
     image: '/images/study-anya.jpg',
     alt: 'Anya studying intensely at her desk',
-    href: '/projects',
     gradient:
       'from-[#F2EEFF] via-[#F9F6FF] to-[#FFFFFF] dark:from-[#231B38] dark:via-[#1E1730] dark:to-[#191326]',
   },
@@ -119,7 +117,6 @@ const cornerCards = [
     description: 'A little retail therapy always helps.',
     image: '/images/shop-anya.jpg',
     alt: 'Anya and Becky trying on sunglasses while shopping',
-    href: '/about#off-the-clock',
     gradient:
       'from-[#FFF2F8] via-[#FDF6FB] to-[#FFFFFF] dark:from-[#2D1A2E] dark:via-[#23172B] dark:to-[#191326]',
   },
@@ -128,7 +125,6 @@ const cornerCards = [
     description: 'Recharge, reset and return stronger.',
     image: '/images/sleep-anya.jpg',
     alt: 'Anya sleeping cozily with Mr. Chimera plushie',
-    href: '/blog',
     gradient:
       'from-[#EFEFFF] via-[#F7F5FF] to-[#FFFFFF] dark:from-[#1D1B38] dark:via-[#1B1830] dark:to-[#191326]',
   },
@@ -139,7 +135,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-20 relative">
-      {/* HERO SECTION (matches reference image) */}
+      {/* HERO SECTION */}
       <section className="relative pt-2 md:pt-4 pb-4">
         {/* Subtle decorative grid on left & dots on right */}
         <div className="pointer-events-none hidden lg:block absolute -left-16 top-4 w-44 h-44 bg-corner-grid opacity-70 rounded-3xl" />
@@ -175,12 +171,6 @@ export default function HomePage() {
               A developer, AI &amp; DS student, maths lover, gamer and a professional overthinker.
             </p>
 
-            {/* Subtle credential badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EFE8FC] dark:bg-[#261D3A] text-[#5C3B88] dark:text-[#D8C7FC] border border-[#E2D4FA] dark:border-[#3A2E54]">
-              <Sparkles className="w-3.5 h-3.5 text-[#9B7CE3]" />
-              <span>Co-Founder @ Saola AI Labs LLP • BIT Mesra</span>
-            </div>
-
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
@@ -206,7 +196,7 @@ export default function HomePage() {
           <div className="lg:col-span-6 relative flex justify-center lg:justify-end pt-6 pb-4">
             <div className="relative w-full max-w-[460px]">
               {/* Soft outer pastel blob halo */}
-              <div className="absolute -inset-3 hero-blob-shape bg-gradient-to-tr from-[#EBDDFD] via-[#FBE9F4] to-[#E6DAFC] dark:from-[#2D2047] dark:via-[#36203F] dark:to-[#241B38] opacity-90 blur-[2px]" />
+              <div className="absolute -inset-3 hero-blob-shape bg-gradient-to-tr from-[#EBDDFD] via-[#FBE9F4] to-[#E6DAFC] dark:from-[#2D2047] dark:via-[#36203F] dark:to-[#241B38] opacity-90" />
 
               {/* Main organic blob image container */}
               <div className="relative aspect-[16/11] w-full hero-blob-shape overflow-hidden border-[5px] border-white dark:border-[#2C2142] shadow-xl shadow-lavender-500/15 bg-[#EADDFC]">
@@ -215,7 +205,7 @@ export default function HomePage() {
                   alt="Cute cat wearing glasses studying hard at a desk"
                   fill
                   priority
-                  className="object-cover object-center scale-[1.03]"
+                  className="object-cover object-center"
                   sizes="(max-width: 768px) 100vw, 460px"
                 />
               </div>
@@ -301,14 +291,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 LIFESTYLE / CORNER CARDS: Study ♡ | Shop ♡ | Sleep ♡ */}
+      {/* 3 LIFESTYLE / INTEREST CARDS: Study ♡ | Shop ♡ | Sleep ♡ (Non-redirecting) */}
       <section className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {cornerCards.map((card) => (
-            <Link
+            <div
               key={card.title}
-              href={card.href}
-              className={`group relative flex items-center gap-4 p-4 rounded-3xl bg-gradient-to-br ${card.gradient} border border-[#E9E0FA] dark:border-[#32264A] shadow-sm hover:shadow-lg hover:shadow-lavender-500/10 hover:-translate-y-1 transition-all duration-300`}
+              className={`relative flex items-center gap-4 p-4 rounded-3xl bg-gradient-to-br ${card.gradient} border border-[#E9E0FA] dark:border-[#32264A] shadow-sm`}
             >
               {/* Left Thumbnail */}
               <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white dark:border-[#362A4F] shadow-sm">
@@ -316,13 +305,13 @@ export default function HomePage() {
                   src={card.image}
                   alt={card.alt}
                   fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-center"
                   sizes="112px"
                 />
               </div>
 
-              {/* Right Text + Arrow */}
-              <div className="flex-1 min-w-0 pr-2 space-y-1.5">
+              {/* Right Text */}
+              <div className="flex-1 min-w-0 pr-1 space-y-1.5">
                 <h2 className="font-display text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] flex items-center gap-1.5">
                   <span>{card.title}</span>
                   <span className="text-[#7D58C9] dark:text-[#C4B5FD] font-normal text-lg">♡</span>
@@ -330,13 +319,8 @@ export default function HomePage() {
                 <p className="text-xs sm:text-[13px] text-[#5F5472] dark:text-[#BEB2D8] leading-snug">
                   {card.description}
                 </p>
-                <div className="pt-1 flex justify-end">
-                  <span className="w-8 h-8 rounded-full border border-[#D8C7FC] dark:border-[#4B3B6B] bg-white/80 dark:bg-[#2A2040] flex items-center justify-center text-[#5C3B88] dark:text-[#D8C7FC] group-hover:bg-[#5C3B88] group-hover:text-white dark:group-hover:bg-[#9B7CE3] dark:group-hover:text-[#14101D] transition-colors">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
 
@@ -352,15 +336,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BELOW THE FOLD: PORTFOLIO DETAILS IN MATCHING LAVENDER CORNER STYLE */}
+      {/* BELOW THE FOLD: PORTFOLIO DETAILS */}
       <div id="portfolio-highlights" className="space-y-16 pt-4 scroll-mt-24">
-        {/* About Overview + Mascot Cards */}
+        {/* About Overview + Profile Pic & Mood Cards */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-                <Sparkles className="w-4 h-4" />
-              </span>
+            <div className="flex items-center space-x-3">
+              <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#E2D4FA] dark:border-[#3A2E54] flex-shrink-0">
+                <Image
+                  src="/images/profile-anya.jpg"
+                  alt="Apeksha profile picture"
+                  fill
+                  className="object-cover object-center"
+                  sizes="48px"
+                />
+              </div>
               <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
                 About Me ♡
               </h2>
@@ -368,10 +358,10 @@ export default function HomePage() {
 
             <div className="space-y-3 text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
               <p>
-                Hi, I&apos;m <strong className="text-[#2E2042] dark:text-white">Apeksha Dave</strong> — a second-year B.Sc. AI &amp; Data Science student at <strong className="text-[#2E2042] dark:text-white">BIT Mesra, Jaipur</strong>, and Co-Founder of <strong className="text-[#2E2042] dark:text-white">Saola AI Labs LLP</strong>, a cybersecurity-focused startup.
+                Hi, I&apos;m <strong className="text-[#2E2042] dark:text-white">Apeksha Dave</strong> — a second-year B.Sc. AI &amp; Data Science student, developer, maths lover, and builder.
               </p>
               <p>
-                I love taking ideas from a blank repo to real products people can use — from building full-stack RAG &amp; cybersecurity intelligence platforms end-to-end to leading hackathon teams and working through a 40-agent security roadmap.
+                I love taking ideas from a blank repo to real products people can use — from building full-stack RAG &amp; cybersecurity intelligence platforms end-to-end to leading hackathon teams and exploring new AI agent architectures.
               </p>
               <p className="px-4 py-3 rounded-2xl bg-[#F4EEFF] dark:bg-[#261D3A] border border-[#E2D4FA] dark:border-[#3A2E54] text-[#4B2E73] dark:text-[#D8C7FC] text-xs sm:text-sm font-medium">
                 Currently open to AI &amp; full-stack engineering internships where I can ship high-impact systems!
@@ -419,49 +409,6 @@ export default function HomePage() {
                 Building AI security agents by day, solving maths &amp; gaming with snacks by night.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* Experience Section */}
-        <section className="space-y-6">
-          <div className="flex items-center space-x-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-              <Briefcase className="w-4 h-4" />
-            </span>
-            <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-              Experience
-            </h2>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-4 shadow-sm">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFE8FA] dark:border-[#2E2442] pb-4">
-              <div>
-                <h3 className="font-display font-bold text-xl text-[#2E2042] dark:text-[#F5F0FF]">
-                  Co-Founder &amp; Lead Software Engineer
-                </h3>
-                <p className="text-sm font-semibold text-[#7D58C9] dark:text-[#C4B5FD]">
-                  Saola AI Labs LLP
-                </p>
-              </div>
-              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4EEFF] dark:bg-[#2A2040] text-[#5C3B88] dark:text-[#D8C7FC]">
-                Cybersecurity &amp; IT Auditing · 2026 – Present
-              </span>
-            </div>
-
-            <ul className="text-sm text-[#5A4E6E] dark:text-[#C5BADB] space-y-2.5">
-              <li className="flex items-start space-x-2.5">
-                <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-                <span>Co-founded a cybersecurity-focused AI startup; co-own the engineering roadmap, product strategy, and business development.</span>
-              </li>
-              <li className="flex items-start space-x-2.5">
-                <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-                <span>Primary engineer for HackDecoded — an AI cybersecurity intelligence platform translating CVE vulnerabilities and threat intel into plain language.</span>
-              </li>
-              <li className="flex items-start space-x-2.5">
-                <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-                <span>Designed and shipped the public-facing website and product UI/UX end-to-end, including a Product Hunt launch.</span>
-              </li>
-            </ul>
           </div>
         </section>
 
@@ -593,9 +540,6 @@ export default function HomePage() {
                     Aug 2023 – Present
                   </span>
                 </div>
-                <p className="text-xs font-semibold text-[#7D58C9] dark:text-[#C4B5FD]">
-                  BIT Mesra, Jaipur Campus
-                </p>
                 <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
                   Sem 1 SGPA: 8.6 · Sem 2 SGPA: 7.92
                 </p>
@@ -634,7 +578,7 @@ export default function HomePage() {
               <ul className="text-xs sm:text-sm text-[#5A4E6E] dark:text-[#C5BADB] space-y-3">
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
-                  <span><strong className="text-[#2E2042] dark:text-white">228+ GitHub contributions</strong> to date across personal and startup codebases.</span>
+                  <span><strong className="text-[#2E2042] dark:text-white">228+ GitHub contributions</strong> to date across personal and engineering codebases.</span>
                 </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-0.5" />
@@ -653,7 +597,7 @@ export default function HomePage() {
               <div className="flex items-center gap-3 pt-2 border-t border-[#EFE8FA] dark:border-[#2E2442]">
                 <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-[#E2D4FA] dark:border-[#3A2E54] flex-shrink-0">
                   <Image
-                    src="/images/anya-glasses.jpg"
+                    src="/images/profile-anya.jpg"
                     alt="Locked in mascot"
                     fill
                     className="object-cover"

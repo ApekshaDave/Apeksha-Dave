@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import {
   GraduationCap,
-  Briefcase,
   Code2,
   Mail,
   Github,
@@ -18,7 +17,7 @@ import {
 export const metadata = {
   title: 'About — Apeksha Dave',
   description:
-    'Background, experience, skills, education, and off-the-clock vibes of Apeksha Dave — Co-Founder at Saola AI Labs LLP and AI & Data Science student at BIT Mesra.',
+    'Background, skills, education, and off-the-clock vibes of Apeksha Dave — Developer and AI & Data Science student.',
 };
 
 const offClockGallery = [
@@ -55,25 +54,14 @@ export default function AboutPage() {
       <section className="space-y-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] shadow-sm">
           <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex-shrink-0">
-            <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#E9DFFE] to-[#FFEBF3] dark:from-[#30224A] dark:to-[#3A223E] blur-sm" />
-            <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-white dark:border-[#3A2E54] shadow-md">
+            <div className="relative w-full h-full rounded-3xl overflow-hidden border-4 border-[#EFE8FC] dark:border-[#3A2E54] shadow-md">
               <Image
-                src="/images/profile.png"
-                alt="Apeksha Dave Headshot"
+                src="/images/profile-anya.jpg"
+                alt="Apeksha Dave Profile Picture"
                 fill
                 priority
-                className="object-cover object-center transition-all duration-500"
+                className="object-cover object-center"
                 sizes="208px"
-              />
-            </div>
-            {/* Cute corner sticker badge */}
-            <div className="absolute -bottom-3 -right-3 w-14 h-14 rounded-2xl overflow-hidden border-2 border-white dark:border-[#2C2142] shadow-md rotate-6">
-              <Image
-                src="/images/cat-bow.jpg"
-                alt="Cute cat with pink bow"
-                fill
-                className="object-cover"
-                sizes="56px"
               />
             </div>
           </div>
@@ -81,7 +69,7 @@ export default function AboutPage() {
           <div className="space-y-4 text-center md:text-left">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full text-xs font-medium bg-[#EFE8FC] dark:bg-[#2A2040] text-[#5C3B88] dark:text-[#D8C7FC] border border-[#E2D4FA] dark:border-[#3A2E54]">
               <Sparkles className="w-3.5 h-3.5 text-[#9B7CE3]" />
-              <span>Builder · Co-founder · AI &amp; DS Student</span>
+              <span>Builder · Developer · AI &amp; DS Student</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#2E2042] dark:text-[#F5F0FF]">
@@ -89,7 +77,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-[#5A4E6E] dark:text-[#C5BADB] text-base leading-relaxed">
-              A developer, AI &amp; DS student at BIT Mesra, maths lover, gamer, and a professional overthinker who loves shipping production-grade AI and cybersecurity systems.
+              A developer, AI &amp; DS student, maths lover, gamer, and a professional overthinker who loves shipping production-grade AI and cybersecurity systems.
             </p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
@@ -125,10 +113,10 @@ export default function AboutPage() {
         {/* Narrative Bio */}
         <div className="p-6 sm:p-8 rounded-3xl bg-white/80 dark:bg-[#1D172B]/90 border border-[#E9E0FA] dark:border-[#32264A] text-[#5A4E6E] dark:text-[#C5BADB] text-base leading-relaxed space-y-4">
           <p className="text-lg text-[#2E2042] dark:text-[#F5F0FF] font-semibold">
-            Hi, I&apos;m Apeksha — a second-year AI &amp; Data Science student at BIT Mesra, Jaipur, and Co-founder of Saola AI Labs, a cybersecurity-focused startup.
+            Hi, I&apos;m Apeksha — a second-year AI &amp; Data Science student who loves turning ideas into real software.
           </p>
           <p>
-            I like taking ideas from a blank repo to something real people can use. That&apos;s meant building a full cybersecurity intelligence platform end-to-end — frontend, backend, and deployment — leading a hackathon team to a live demo, and now working through a 40-agent security roadmap one agent at a time.
+            I like taking projects from a blank repo to something real people can use. That&apos;s meant building full-stack cybersecurity intelligence platforms end-to-end — frontend, backend, and deployment — leading a hackathon team to a live demo, and exploring multi-agent AI security workflows.
           </p>
           <p>
             Outside of shipping code, I&apos;m usually deep in coursework, an ongoing AI/ML programme with IIT Roorkee, solving maths puzzles, gaming, or figuring out what to build next.
@@ -161,7 +149,7 @@ export default function AboutPage() {
                   src={item.image}
                   alt={item.alt}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover"
                   sizes="(max-width: 768px) 50vw, 220px"
                 />
               </div>
@@ -173,53 +161,6 @@ export default function AboutPage() {
               </p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <section className="space-y-6">
-        <div className="flex items-center space-x-2.5">
-          <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-            <Briefcase className="w-4 h-4" />
-          </span>
-          <h2 className="font-display text-2xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-            Experience
-          </h2>
-        </div>
-
-        <div className="p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] space-y-4 shadow-sm">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFE8FA] dark:border-[#2E2442] pb-4">
-            <div>
-              <h3 className="font-display font-bold text-xl text-[#2E2042] dark:text-[#F5F0FF]">
-                Co-Founder &amp; Lead Software Engineer
-              </h3>
-              <p className="text-sm font-semibold text-[#7D58C9] dark:text-[#C4B5FD]">
-                Saola AI Labs LLP
-              </p>
-            </div>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4EEFF] dark:bg-[#2A2040] text-[#5C3B88] dark:text-[#D8C7FC]">
-              Cybersecurity &amp; IT Auditing Startup · Delhi / Remote · 2026 – Present
-            </span>
-          </div>
-
-          <ul className="text-sm text-[#5A4E6E] dark:text-[#C5BADB] space-y-2.5">
-            <li className="flex items-start space-x-2.5">
-              <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-              <span>Co-founded a cybersecurity-focused AI startup; co-own the engineering roadmap, product strategy, and business development.</span>
-            </li>
-            <li className="flex items-start space-x-2.5">
-              <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-              <span>Primary engineer for HackDecoded — an AI cybersecurity intelligence platform that translates CVE vulnerabilities and threat intel into plain language, calibrated to the reader&apos;s expertise.</span>
-            </li>
-            <li className="flex items-start space-x-2.5">
-              <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-              <span>Designed and shipped the company&apos;s public-facing website and product UI/UX end-to-end, including the full React.js frontend.</span>
-            </li>
-            <li className="flex items-start space-x-2.5">
-              <span className="text-[#9B7CE3] font-bold mt-0.5">✦</span>
-              <span>Took the product from concept to a live, public release — including a Product Hunt launch.</span>
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -309,9 +250,6 @@ export default function AboutPage() {
                   Aug 2023 – Present
                 </span>
               </div>
-              <p className="text-sm font-medium text-[#7D58C9] dark:text-[#C4B5FD]">
-                BIT Mesra, Jaipur Campus
-              </p>
               <p className="text-xs text-[#695B82] dark:text-[#B6ABD0]">
                 Sem 1 SGPA: 8.6 · Sem 2 SGPA: 7.92
               </p>
@@ -351,7 +289,7 @@ export default function AboutPage() {
               <li className="flex items-start space-x-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] flex-shrink-0 mt-1" />
                 <span>
-                  <strong className="text-[#2E2042] dark:text-white">228+ GitHub contributions to date</strong> — consistent engineering output across personal and startup codebases.
+                  <strong className="text-[#2E2042] dark:text-white">228+ GitHub contributions to date</strong> — consistent engineering output across personal and open-source codebases.
                 </span>
               </li>
               <li className="flex items-start space-x-2.5">

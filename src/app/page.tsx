@@ -143,14 +143,6 @@ const cornerCards = [
   },
 ];
 
-const stackSummary = [
-  { label: 'Languages', value: 'C, Python, TypeScript' },
-  { label: 'Frontend', value: 'React, Tailwind CSS' },
-  { label: 'Backend', value: 'FastAPI, Next.js, Node.js' },
-  { label: 'Database', value: 'PostgreSQL' },
-  { label: 'Interests', value: 'Artificial Intelligence & Machine Learning' },
-];
-
 export default function HomePage() {
   return (
     <div className="space-y-16 relative">
@@ -375,19 +367,15 @@ export default function HomePage() {
               Currently exploring <span className="font-semibold text-[#2E2042] dark:text-white">Backend Development, AI/ML, and Software Engineering</span> — sharing my projects, experiments, practice code, and learning journey along the way.
             </p>
 
-            {/* Clean unboxed key-value list */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-2 text-sm">
-              {stackSummary.map((item) => (
-                <div key={item.label} className="flex flex-col space-y-0.5">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-[#9B7CE3] dark:text-[#C4B5FD]">
-                    {item.label}
-                  </dt>
-                  <dd className="text-[#2E2042] dark:text-[#F5F0FF] font-medium">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {/* Motivating note */}
+            <blockquote className="border-l-2 border-[#B89CF8] dark:border-[#7D58C9] pl-4 py-1 space-y-1.5">
+              <p className="font-display text-lg sm:text-xl font-semibold text-[#2E2042] dark:text-[#F5F0FF] leading-snug">
+                &ldquo;Small steps every day build the systems you once thought were out of reach.&rdquo;
+              </p>
+              <p className="text-xs sm:text-sm text-[#7B6B96] dark:text-[#A99BC8]">
+                Keep showing up, stay curious, learn deeply, and keep building. ✨
+              </p>
+            </blockquote>
 
             <div className="pt-2">
               <Link

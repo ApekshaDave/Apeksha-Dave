@@ -7,7 +7,6 @@ import {
   Sprout,
   Server,
   Brain,
-  Layers,
   Terminal,
 } from 'lucide-react';
 
@@ -35,15 +34,7 @@ const journeyTracks = [
     icon: Brain,
   },
   {
-    step: '03 · Crafting Interfaces',
-    title: 'Frontend & UI Building',
-    description:
-      'Designing and building clean, responsive interfaces for my experiments and side projects.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS'],
-    icon: Layers,
-  },
-  {
-    step: '04 · Daily Practice',
+    step: '03 · Daily Practice',
     title: 'Experiments & Practice Code',
     description:
       'Sharing practice code, problem solving, and everything I build along my software engineering learning journey.',

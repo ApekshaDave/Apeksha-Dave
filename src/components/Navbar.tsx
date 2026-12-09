@@ -4,14 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from './ThemeToggle';
 import { useState } from 'react';
-import { Menu, X, Home, BookOpen, Code2, User, Mail } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Code2, Mail } from 'lucide-react';
 
 const navItems = [
   { name: 'Home', path: '/', icon: Home },
   { name: 'Blog', path: '/blog', icon: BookOpen },
   { name: 'Projects', path: '/projects', icon: Code2 },
-  { name: 'About', path: '/about', icon: User },
-  { name: 'Contact', path: '/contact', icon: Mail },
+  { name: 'Contact', path: '/about', icon: Mail },
 ];
 
 function CatLogoIcon() {

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'About — Apeksha Dave',
+  title: 'Contact & About — Apeksha Dave',
   description:
     "Hey, I'm Apeksha! 2nd-year Bachelor's student in Artificial Intelligence & Data Science exploring Backend Development, AI/ML, and Software Engineering.",
 };

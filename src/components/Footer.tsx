@@ -23,9 +23,6 @@ export function Footer() {
             Projects
           </Link>
           <Link href="/about" className="hover:text-[#5C3B88] dark:hover:text-[#C4B5FD] transition-colors">
-            About
-          </Link>
-          <Link href="/contact" className="hover:text-[#5C3B88] dark:hover:text-[#C4B5FD] transition-colors">
             Contact
           </Link>
         </div>

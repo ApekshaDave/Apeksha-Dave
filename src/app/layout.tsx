@@ -3,6 +3,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { LiquidEntrance } from '@/components/LiquidEntrance';
 
 export const metadata: Metadata = {
   title: "Apeksha's Developer Corner ♡",
@@ -36,6 +37,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased relative bg-[#F8F5FF] dark:bg-[#14101D] text-[#2E2042] dark:text-[#F5F0FF]">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <LiquidEntrance />
           {/* Ambient pastel background blobs matching reference */}
           <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
             <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-[#EDE2FF] via-[#F7ECFF] to-transparent dark:from-[#2B1E45]/60 dark:via-[#221738]/30 blur-3xl opacity-80" />

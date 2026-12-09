@@ -1,21 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { projectsData } from '@/lib/projects';
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   GraduationCap,
   Award,
-  Code2,
   Mail,
   Github,
   Linkedin,
-  ExternalLink,
   CheckCircle2,
   ChevronDown,
   Terminal,
-  Sparkles,
 } from 'lucide-react';
 
 function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
@@ -131,8 +127,6 @@ const cornerCards = [
 ];
 
 export default function HomePage() {
-  const featuredProjects = projectsData.filter((p) => p.featured);
-
   return (
     <div className="space-y-20 relative">
       {/* HERO SECTION */}
@@ -409,112 +403,6 @@ export default function HomePage() {
                 Building AI security agents by day, solving maths &amp; gaming with snacks by night.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* Featured Projects Grid */}
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center space-x-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#EDE4FD] dark:bg-[#2D2245] flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD]">
-                <Code2 className="w-4 h-4" />
-              </span>
-              <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#2E2042] dark:text-[#F5F0FF]">
-                  Projects &amp; Systems
-                </h2>
-              </div>
-            </div>
-            <Link
-              href="/projects"
-              className="group inline-flex items-center space-x-1.5 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
-            >
-              <span>View all projects</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredProjects.map((project) => (
-              <div
-                key={project.id}
-                className="group p-6 rounded-3xl bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] hover:border-[#B89CF8] dark:hover:border-[#7D58C9] hover:-translate-y-0.5 transition-all shadow-sm flex flex-col justify-between"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFE8FC] text-[#5C3B88] dark:bg-[#2C2142] dark:text-[#D8C7FC]">
-                      {project.category}
-                    </span>
-                    {project.subtitle && (
-                      <span className="text-xs font-medium text-[#7B6B96] dark:text-[#A99BC8] italic">
-                        {project.subtitle}
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] group-hover:text-[#7D58C9] dark:group-hover:text-[#C4B5FD] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed mt-2">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {project.highlights && project.highlights.length > 0 && (
-                    <ul className="space-y-1.5 pt-1">
-                      {project.highlights.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="text-xs text-[#695B82] dark:text-[#B6ABD0] flex items-start space-x-2"
-                        >
-                          <span className="text-[#9B7CE3] font-bold mt-0.5">•</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="space-y-4 pt-4 border-t border-[#EFE8FA] dark:border-[#2E2442] mt-6">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] font-medium border border-[#E8DFFA] dark:border-[#3A2E54]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center space-x-4">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#4C3570] dark:text-[#D8C7FC] hover:text-[#7D58C9] transition-colors"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                        <span>View on GitHub</span>
-                      </a>
-                    )}
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center space-x-1 text-xs font-semibold text-[#7D58C9] dark:text-[#C4B5FD] hover:underline ml-auto"
-                      >
-                        <span>Visit Live App</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </section>
 

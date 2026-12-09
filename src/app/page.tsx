@@ -116,33 +116,6 @@ const techStack = [
   },
 ];
 
-const cornerCards = [
-  {
-    title: 'Study',
-    description: 'Learn, build, solve and get better.',
-    image: '/images/study-anya.jpg',
-    alt: 'Anya studying intensely at her desk',
-    gradient:
-      'from-[#F2EEFF] via-[#F9F6FF] to-[#FFFFFF] dark:from-[#231B38] dark:via-[#1E1730] dark:to-[#191326]',
-  },
-  {
-    title: 'Shop',
-    description: 'A little retail therapy always helps.',
-    image: '/images/shop-anya.jpg',
-    alt: 'Anya and Becky trying on sunglasses while shopping',
-    gradient:
-      'from-[#FFF2F8] via-[#FDF6FB] to-[#FFFFFF] dark:from-[#2D1A2E] dark:via-[#23172B] dark:to-[#191326]',
-  },
-  {
-    title: 'Sleep',
-    description: 'Recharge, reset and return stronger.',
-    image: '/images/sleep-anya.jpg',
-    alt: 'Anya sleeping cozily with Mr. Chimera plushie',
-    gradient:
-      'from-[#EFEFFF] via-[#F7F5FF] to-[#FFFFFF] dark:from-[#1D1B38] dark:via-[#1B1830] dark:to-[#191326]',
-  },
-];
-
 export default function HomePage() {
   return (
     <div className="space-y-16 relative">
@@ -300,48 +273,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 LIFESTYLE / INTEREST CARDS: Study ♡ | Shop ♡ | Sleep ♡ (Non-redirecting) */}
-      <section className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {cornerCards.map((card) => (
-            <div
-              key={card.title}
-              className={`relative flex items-center gap-4 p-4 rounded-3xl bg-gradient-to-br ${card.gradient} border border-[#E9E0FA] dark:border-[#32264A] shadow-sm`}
-            >
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-white dark:border-[#362A4F] shadow-sm">
-                <Image
-                  src={card.image}
-                  alt={card.alt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="112px"
-                />
-              </div>
-
-              <div className="flex-1 min-w-0 pr-1 space-y-1.5">
-                <h2 className="font-display text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] flex items-center gap-1.5">
-                  <span>{card.title}</span>
-                  <span className="text-[#7D58C9] dark:text-[#C4B5FD] font-normal text-lg">♡</span>
-                </h2>
-                <p className="text-xs sm:text-[13px] text-[#5F5472] dark:text-[#BEB2D8] leading-snug">
-                  {card.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Centered scroll-down indicator */}
-        <div className="flex justify-center pt-1">
-          <a
-            href="#portfolio-highlights"
-            aria-label="Scroll to more details"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD] hover:bg-[#EDE4FD] dark:hover:bg-[#261D3A] transition-colors"
-          >
-            <ChevronDown className="w-5 h-5" />
-          </a>
-        </div>
-      </section>
+      {/* Centered scroll-down indicator */}
+      <div className="flex justify-center pt-1">
+        <a
+          href="#portfolio-highlights"
+          aria-label="Scroll to more details"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C3B88] dark:text-[#C4B5FD] hover:bg-[#EDE4FD] dark:hover:bg-[#261D3A] transition-colors"
+        >
+          <ChevronDown className="w-5 h-5" />
+        </a>
+      </div>
 
       {/* OPEN, UNBOXED BELOW-THE-FOLD SECTION */}
       <div id="portfolio-highlights" className="space-y-12 pt-4 scroll-mt-24">

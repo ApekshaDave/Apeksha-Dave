@@ -12,7 +12,7 @@ Personal portfolio website for **Apeksha Dave** — a 2nd-year Bachelor's studen
   - Pastel-lavender aesthetic with light & dark mode (`next-themes`)
   - Hero section with organic wavy frame, floating terminal card, and quick links to **Projects** and **Blog**
   - Tech stack pill showcase (`C`, `Python`, `TypeScript`, `React`, `Tailwind CSS`, `FastAPI`, `Next.js`, `Node.js`, `PostgreSQL`)
-  - Interest cards (**Study ♡**, **Shop ♡**, **Sleep ♡**) and a motivating engineering note
+  - Motivating engineering note and corner photos
 - **Blog (`/blog`)**
   - Monthly series preview (*"Coming Soon — A New Blog Post Every Month ♡"*) covering Software Engineering, Backend Development, AI & Machine Learning, and Dev Journey Notes
 - **Projects & Engineering Journey (`/projects`)**

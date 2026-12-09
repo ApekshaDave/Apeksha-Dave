@@ -64,19 +64,6 @@
   border-radius: 56% 44% 58% 42% / 46% 56% 44% 54%;
 }
 
-@keyframes liquidWave {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-liquidWave {
-  animation: liquidWave 3.2s linear infinite;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

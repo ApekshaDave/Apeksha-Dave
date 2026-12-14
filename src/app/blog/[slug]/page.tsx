@@ -1,4 +1,5 @@
-import { getPostBySlug, getAllPosts } from '@/lib/blog';
+import { BLOG_POSTS_ENABLED, getPostBySlug, getAllPosts } from '@/lib/blog';
+import { renderMathInMdx } from '@/lib/mdx-math';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -10,7 +11,12 @@ interface PostPageProps {
   };
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
+  if (!BLOG_POSTS_ENABLED) {
+    return [];
+  }
   const posts = getAllPosts();
   return posts.map((post) => ({
     slug: post.slug,
@@ -18,6 +24,13 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PostPageProps) {
+  if (!BLOG_POSTS_ENABLED) {
+    return {
+      title: 'Post Not Found',
+      robots: { index: false, follow: false },
+    };
+  }
+
   const post = getPostBySlug(params.slug);
   if (!post) return { title: 'Post Not Found' };
 
@@ -28,6 +41,10 @@ export async function generateMetadata({ params }: PostPageProps) {
 }
 
 export default function PostDetailPage({ params }: PostPageProps) {
+  if (!BLOG_POSTS_ENABLED) {
+    notFound();
+  }
+
   const post = getPostBySlug(params.slug);
 
   if (!post) {
@@ -83,7 +100,13 @@ export default function PostDetailPage({ params }: PostPageProps) {
 
       {/* MDX Body Content */}
       <div className="prose prose-stone dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-[#2E2042] dark:prose-headings:text-[#F5F0FF] prose-a:text-[#7D58C9] dark:prose-a:text-[#C4B5FD] prose-code:bg-[#F3EEFF] dark:prose-code:bg-[#2A2040] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-img:rounded-2xl">
-        <MDXRemote source={post.content} />
+        <MDXRemote
+          source={renderMathInMdx(post.content)}
+          options={{
+            blockJS: true,
+            blockDangerousJS: true,
+          }}
+        />
       </div>
 
       {/* Post Footer */}

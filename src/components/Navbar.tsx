@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from './ThemeToggle';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Home, BookOpen, Code2, Mail } from 'lucide-react';
 
 const navItems = [
@@ -58,14 +58,54 @@ function CatLogoIcon() {
 export function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      return;
+    }
+
+    firstMobileLinkRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F5FF]/80 dark:bg-[#14101D]/85 border-b border-[#ECE4FB]/70 dark:border-[#281F3A]/80 transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F5FF]/80 dark:bg-[#14101D]/85 border-b border-[#ECE4FB]/70 dark:border-[#281F3A]/80 transition-colors duration-200"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="group flex items-center space-x-2.5 text-[#2E2042] dark:text-[#F5F0FF] transition-colors"
+          onClick={() => setMobileMenuOpen(false)}
+          className="group flex items-center space-x-2.5 text-[#2E2042] dark:text-[#F5F0FF] transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
         >
           <CatLogoIcon />
           <span className="font-display text-xl font-bold tracking-tight">
@@ -74,7 +114,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Pill Nav Links */}
-        <nav className="hidden md:flex items-center space-x-2">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center space-x-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -84,13 +124,14 @@ export function Navbar() {
               <Link
                 key={item.path}
                 href={item.path}
-                className={`inline-flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`inline-flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] ${
                   isActive
                     ? 'bg-[#EAE0FA] dark:bg-[#2C2142] text-[#3B2659] dark:text-[#F3EEFF] font-semibold shadow-sm'
                     : 'text-[#4B3D60] dark:text-[#C5BADB] hover:bg-[#F1EAFF] dark:hover:bg-[#231B36] hover:text-[#2E2042] dark:hover:text-white'
                 }`}
               >
-                <Icon className="w-4 h-4 stroke-[1.9]" />
+                <Icon className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
                 <span>{item.name}</span>
               </Link>
             );
@@ -101,19 +142,31 @@ export function Navbar() {
         <div className="flex items-center space-x-3">
           <ThemeToggle />
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full bg-[#EFE9FC] dark:bg-[#271F3A] text-[#4C3570] dark:text-[#D8C7FC]"
-            aria-label="Toggle menu"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-full bg-[#EFE9FC] dark:bg-[#271F3A] text-[#4C3570] dark:text-[#D8C7FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E9E0FA] dark:border-[#2E2442] bg-[#FAF8FF] dark:bg-[#191426] px-5 py-4 space-y-2">
-          {navItems.map((item) => {
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-[#E9E0FA] dark:border-[#2E2442] bg-[#FAF8FF] dark:bg-[#191426] px-4 sm:px-8 py-4 space-y-2"
+        >
+          {navItems.map((item, index) => {
             const Icon = item.icon;
             const isActive =
               pathname === item.path ||
@@ -121,20 +174,22 @@ export function Navbar() {
             return (
               <Link
                 key={item.path}
+                ref={index === 0 ? firstMobileLinkRef : undefined}
                 href={item.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center space-x-3 px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex items-center space-x-3 px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] ${
                   isActive
-                    ? 'bg-[#EAE0FA] dark:bg-[#2C2142] text-[#3B2659] dark:text-white font-semibold'
+                    ? 'bg-[#EAE0FA] dark:bg-[#2C2142] text-[#3B2659] dark:text-[#F3EEFF] font-semibold shadow-sm'
                     : 'text-[#4B3D60] dark:text-[#C5BADB] hover:bg-[#F1EAFF] dark:hover:bg-[#231B36]'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
                 <span>{item.name}</span>
               </Link>
             );
           })}
-        </div>
+        </nav>
       )}
     </header>
   );

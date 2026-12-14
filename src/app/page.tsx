@@ -6,7 +6,9 @@ import {
   BookOpen,
   Terminal,
   Database,
+  FolderGit2,
 } from 'lucide-react';
+import { projectsData } from '@/lib/projects';
 
 function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -116,10 +118,12 @@ const techStack = [
 ];
 
 export default function HomePage() {
+  const featuredPreview = projectsData.slice(0, 2);
+
   return (
-    <div className="space-y-16 relative">
+    <div className="space-y-12 sm:space-y-16 relative">
       {/* HERO SECTION */}
-      <section className="relative pt-2 md:pt-4 pb-4">
+      <section className="relative pt-2 md:pt-4 pb-2 sm:pb-4">
         {/* Subtle decorative grid on left & dots on right */}
         <div className="pointer-events-none hidden lg:block absolute -left-16 top-4 w-44 h-44 bg-corner-grid opacity-70 rounded-3xl" />
         <div className="pointer-events-none hidden lg:block absolute -right-14 bottom-24 w-28 h-28 bg-corner-dots opacity-65" />
@@ -130,18 +134,18 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Hero Copy */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-center space-x-3 text-xs font-semibold tracking-[0.22em] uppercase text-[#7B6B96] dark:text-[#A99BC8]">
-              <span>WELCOME TO</span>
-              <span className="h-[1px] w-16 bg-[#D5C6F5] dark:bg-[#3B2E54]" />
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div className="flex items-center space-x-3 text-xs font-semibold tracking-[0.2em] uppercase text-[#675782] dark:text-[#A99BC8]">
+              <span>AI/ML • FULL-STACK • SOFTWARE DEV</span>
+              <span className="h-[1px] w-12 sm:w-16 bg-[#D5C6F5] dark:bg-[#3B2E54] flex-shrink-0" />
             </div>
 
             <div className="space-y-1">
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-[#2E2042] dark:text-[#F5F0FF] leading-[1.12]">
+              <h1 className="font-display text-[34px] sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-[#2E2042] dark:text-[#F5F0FF] leading-[1.12]">
                 Apeksha&apos;s
                 <br />
                 Developer{' '}
-                <span className="text-[#9B7CE3] dark:text-[#C4B5FD]">Corner</span>{' '}
+                <span className="text-[#7D58C9] dark:text-[#C4B5FD]">Corner</span>{' '}
                 <span className="font-normal text-[#2E2042] dark:text-[#F5F0FF]">♡</span>
                 <span
                   aria-hidden="true"
@@ -151,35 +155,35 @@ export default function HomePage() {
             </div>
 
             <p className="text-base sm:text-lg text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed max-w-lg font-sans">
-              Hey, I&apos;m Apeksha! I&apos;m a 2nd-year Bachelor&apos;s student in Artificial Intelligence &amp; Data Science, interested in building things, exploring technology, and understanding how things work behind the scenes.
+              Hey, I&apos;m Apeksha! I&apos;m a 2nd-year Bachelor&apos;s student in Artificial Intelligence &amp; Data Science — building full-stack web apps, backend APIs, and practical AI/ML tools from the ground up.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/projects"
-                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-sm font-semibold shadow-md shadow-lavender-500/20 hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-sm font-semibold shadow-md shadow-lavender-500/20 motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] focus-visible:ring-offset-2"
               >
-                <Terminal className="w-4 h-4" />
-                <span>Explore My Work</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <Terminal className="w-4 h-4" aria-hidden="true" />
+                <span>Explore Projects</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
 
               <Link
                 href="/blog"
-                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-white/90 hover:bg-white dark:bg-[#221A33] dark:hover:bg-[#2C2142] border border-[#3E2B5C]/60 dark:border-[#4B3B6B] text-[#2E2042] dark:text-[#F5F0FF] text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-white/90 hover:bg-white dark:bg-[#221A33] dark:hover:bg-[#2C2142] border border-[#3E2B5C]/60 dark:border-[#4B3B6B] text-[#2E2042] dark:text-[#F5F0FF] text-sm font-semibold shadow-sm motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
               >
-                <BookOpen className="w-4 h-4 text-[#5C3B88] dark:text-[#C4B5FD]" />
+                <BookOpen className="w-4 h-4 text-[#5C3B88] dark:text-[#C4B5FD]" aria-hidden="true" />
                 <span>Read My Blogs</span>
               </Link>
             </div>
           </div>
 
           {/* Right Hero Visual (Wavy Blob + Studying Cat + Speech Bubble + Floating Code Card) */}
-          <div className="lg:col-span-6 relative flex justify-center lg:justify-end pt-6 pb-4">
+          <div className="lg:col-span-6 relative flex justify-center lg:justify-end pt-10 sm:pt-8 pb-4">
             <div className="relative w-full max-w-[460px]">
               {/* Soft outer pastel blob halo */}
-              <div className="absolute -inset-3 hero-blob-shape bg-gradient-to-tr from-[#EBDDFD] via-[#FBE9F4] to-[#E6DAFC] dark:from-[#2D2047] dark:via-[#36203F] dark:to-[#241B38] opacity-90" />
+              <div className="absolute -inset-2 sm:-inset-3 hero-blob-shape bg-gradient-to-tr from-[#EBDDFD] via-[#FBE9F4] to-[#E6DAFC] dark:from-[#2D2047] dark:via-[#36203F] dark:to-[#241B38] opacity-90" />
 
               {/* Main organic blob image container */}
               <div className="relative aspect-[16/11] w-full hero-blob-shape overflow-hidden border-[5px] border-white dark:border-[#2C2142] shadow-xl shadow-lavender-500/15 bg-[#EADDFC]">
@@ -189,14 +193,14 @@ export default function HomePage() {
                   fill
                   priority
                   className="object-cover object-center"
-                  sizes="(max-width: 768px) 100vw, 460px"
+                  sizes="(max-width: 520px) calc(100vw - 40px), 460px"
                 />
               </div>
 
               {/* Floating Speech Bubble: "let's lock in !! ♡" */}
-              <div className="absolute -top-6 left-4 sm:left-8 z-20 animate-floatSlow">
-                <div className="relative bg-white dark:bg-[#231B36] text-[#2E2042] dark:text-[#F5F0FF] border-2 border-[#2E2042] dark:border-[#C4B5FD] rounded-[28px] px-5 py-2.5 shadow-md text-center">
-                  <p className="font-display font-bold text-sm leading-tight">
+              <div className="absolute -top-6 left-2 sm:left-8 z-20 animate-floatSlow">
+                <div className="relative bg-white dark:bg-[#231B36] text-[#2E2042] dark:text-[#F5F0FF] border-2 border-[#2E2042] dark:border-[#C4B5FD] rounded-[28px] px-4 sm:px-5 py-2 sm:py-2.5 shadow-md text-center">
+                  <p className="font-display font-bold text-xs sm:text-sm leading-tight">
                     let&apos;s
                     <br />
                     lock in !! <span className="text-[#7D58C9] dark:text-[#C4B5FD]">♡</span>
@@ -208,7 +212,7 @@ export default function HomePage() {
               {/* Cute hand-drawn emphasis lines near cat ear */}
               <svg
                 viewBox="0 0 40 32"
-                className="absolute top-2 right-28 w-8 h-7 text-[#2E2042] dark:text-[#E9DFFE] z-10 pointer-events-none"
+                className="hidden sm:block absolute top-2 right-28 w-8 h-7 text-[#2E2042] dark:text-[#E9DFFE] z-10 pointer-events-none"
                 fill="none"
                 aria-hidden="true"
               >
@@ -216,18 +220,18 @@ export default function HomePage() {
               </svg>
 
               {/* Floating Dark Terminal Card */}
-              <div className="absolute -top-3 -right-2 sm:-right-4 z-20 -rotate-3 bg-[#2B223B] dark:bg-[#1A1328] text-[#EDE4FD] rounded-2xl px-4 py-3.5 shadow-xl border border-[#473863] font-mono text-xs sm:text-[13px] min-w-[148px]">
+              <div className="absolute -top-3 right-0 sm:-right-4 z-20 -rotate-3 bg-[#2B223B] dark:bg-[#1A1328] text-[#EDE4FD] rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-xl border border-[#473863] font-mono text-[11px] sm:text-[13px] min-w-[126px] sm:min-w-[148px]">
                 <div className="flex items-center space-x-1.5 mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#F48FB1]" />
                   <span className="w-2 h-2 rounded-full bg-[#FCD34D]" />
                   <span className="w-2 h-2 rounded-full bg-[#86EFAC]" />
                 </div>
                 <div className="space-y-1 leading-snug">
-                  <div className="text-[#C4B5FD]/80">&gt; study()</div>
-                  <div className="text-[#C4B5FD]/80">&gt; code()</div>
-                  <div className="text-[#C4B5FD]/80">&gt; build()</div>
+                  <div className="text-[#C4B5FD]/85">&gt; study()</div>
+                  <div className="text-[#C4B5FD]/85">&gt; code()</div>
+                  <div className="text-[#C4B5FD]/85">&gt; build()</div>
                   <div className="flex items-center space-x-1">
-                    <span className="text-[#C4B5FD]/80">&gt;</span>
+                    <span className="text-[#C4B5FD]/85">&gt;</span>
                     <span className="bg-[#9B7CE3]/45 text-white px-1.5 py-0.5 rounded font-medium">
                       repeat()
                     </span>
@@ -235,7 +239,7 @@ export default function HomePage() {
                 </div>
                 <svg
                   viewBox="0 0 24 24"
-                  className="w-5 h-5 absolute -bottom-2.5 -right-2 drop-shadow"
+                  className="w-4 h-4 sm:w-5 sm:h-5 absolute -bottom-2 -right-1.5 sm:-bottom-2.5 sm:-right-2 drop-shadow"
                   aria-hidden="true"
                 >
                   <path
@@ -255,15 +259,15 @@ export default function HomePage() {
       {/* MY TECH STACK BAR */}
       <section className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6 py-2">
         <div className="font-display font-bold text-base text-[#2E2042] dark:text-[#F5F0FF] flex items-center space-x-2 flex-shrink-0">
-          <span className="font-mono text-[#9B7CE3] dark:text-[#C4B5FD]">{'//'}</span>
+          <span className="font-mono text-[#7D58C9] dark:text-[#C4B5FD]">{'//'}</span>
           <span>My Tech Stack</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {techStack.map((tech) => (
             <div
               key={tech.name}
-              className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] motion-safe:hover:-translate-y-0.5 transition-all"
             >
               {tech.icon}
               <span>{tech.name}</span>
@@ -273,7 +277,60 @@ export default function HomePage() {
       </section>
 
       {/* OPEN, UNBOXED BELOW-THE-FOLD SECTION */}
-      <div id="portfolio-highlights" className="space-y-12 pt-4 scroll-mt-24">
+      <div id="portfolio-highlights" className="space-y-12 pt-2 sm:pt-4 scroll-mt-24">
+        {/* Selected Builds Preview */}
+        <section className="border-t border-[#E9E0FA] dark:border-[#2E2442] pt-10 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center space-x-2 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD]">
+              <FolderGit2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" aria-hidden="true" />
+              <span>Selected Builds</span>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
+            >
+              <span>View all {projectsData.length} projects</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {featuredPreview.map((project) => (
+              <Link
+                key={project.id}
+                href="/projects"
+                className="group p-5 sm:p-6 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] hover:border-[#B89CF8] dark:hover:border-[#7D58C9] shadow-sm motion-safe:hover:-translate-y-0.5 transition-all space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFE8FC] dark:bg-[#2C2142] text-[#5C3B88] dark:text-[#D8C7FC]">
+                    {project.category}
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h2 className="font-display text-lg sm:text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] group-hover:text-[#5C3B88] dark:group-hover:text-[#C4B5FD] transition-colors">
+                  {project.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {project.techStack.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E8DFFA] dark:border-[#3A2E54]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-t border-[#E9E0FA] dark:border-[#2E2442] pt-10">
           {/* Open editorial text column (no enclosing card box) */}
           <div className="lg:col-span-7 space-y-5">
@@ -293,7 +350,7 @@ export default function HomePage() {
             </div>
 
             <p className="text-sm sm:text-base text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-              Currently exploring <span className="font-semibold text-[#2E2042] dark:text-white">Backend Development, AI/ML, and Software Engineering</span> — sharing my projects, experiments, practice code, and learning journey along the way.
+              Currently exploring <span className="font-semibold text-[#2E2042] dark:text-white">Full-Stack Systems, Backend Architecture, and Applied AI/ML</span> — sharing my projects, experiments, practice code, and learning journey along the way.
             </p>
 
             {/* Motivating note */}
@@ -301,7 +358,7 @@ export default function HomePage() {
               <p className="font-display text-lg sm:text-xl font-semibold text-[#2E2042] dark:text-[#F5F0FF] leading-snug">
                 &ldquo;Small steps every day build the systems you once thought were out of reach.&rdquo;
               </p>
-              <p className="text-xs sm:text-sm text-[#7B6B96] dark:text-[#A99BC8]">
+              <p className="text-xs sm:text-sm text-[#675782] dark:text-[#A99BC8]">
                 Keep showing up, stay curious, learn deeply, and keep building. ✨
               </p>
             </blockquote>
@@ -309,10 +366,10 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/about"
-                className="inline-flex items-center space-x-1.5 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
+                className="inline-flex items-center space-x-1.5 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline rounded-full px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
               >
                 <span>More about me &amp; contact</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -325,7 +382,7 @@ export default function HomePage() {
                 alt="Cute cat with pink bow"
                 fill
                 className="object-cover"
-                sizes="176px"
+                sizes="(max-width: 640px) 144px, 176px"
               />
             </div>
             <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-white dark:border-[#2C2142] shadow-md rotate-2 mt-6">
@@ -334,7 +391,7 @@ export default function HomePage() {
                 alt="Cat relaxing on sofa with snacks and pizza"
                 fill
                 className="object-cover"
-                sizes="176px"
+                sizes="(max-width: 640px) 144px, 176px"
               />
             </div>
           </div>

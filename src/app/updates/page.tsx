@@ -1,12 +1,21 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Github, Sparkles, ArrowRight } from 'lucide-react';
+
+// Orphaned route restricted until reviewed/integrated into site navigation.
+const UPDATES_ROUTE_ENABLED = false;
 
 export const metadata = {
   title: 'Engineering Journey — Apeksha Dave',
   description: 'Engineering journey log and updates on GitHub — always curious, always learning, always building.',
+  robots: { index: false, follow: false },
 };
 
 export default function UpdatesPage() {
+  if (!UPDATES_ROUTE_ENABLED) {
+    notFound();
+  }
+
   return (
     <div className="space-y-8 max-w-3xl mx-auto">
       <div className="space-y-4 p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#EFE8FC] via-[#FAF6FF] to-[#FFF2F8] dark:from-[#261D3A] dark:via-[#201830] dark:to-[#291B33] border border-[#E2D4FA] dark:border-[#3A2E54] text-center">

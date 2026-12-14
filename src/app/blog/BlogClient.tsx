@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BlogPost } from '@/lib/blog';
-import { ArrowRight, Tag, Search, BookOpen } from 'lucide-react';
+import { ArrowRight, Tag, Search, BookOpen, X } from 'lucide-react';
 
 interface BlogClientProps {
   posts: BlogPost[];
@@ -15,13 +15,29 @@ export function BlogClient({ posts, allTags }: BlogClientProps) {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredPosts = posts.filter((post) => {
-    const matchesTag = selectedTag ? post.tags.includes(selectedTag) : true;
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesTag && matchesSearch;
-  });
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of posts) {
+      for (const tag of post.tags) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [posts]);
+
+  const filteredPosts = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    return posts.filter((post) => {
+      const matchesTag = selectedTag ? post.tags.includes(selectedTag) : true;
+      if (!matchesTag) return false;
+      if (!normalizedQuery) return true;
+      return (
+        post.title.toLowerCase().includes(normalizedQuery) ||
+        post.excerpt.toLowerCase().includes(normalizedQuery) ||
+        post.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
+      );
+    });
+  }, [posts, selectedTag, searchQuery]);
 
   return (
     <div className="space-y-10 max-w-4xl mx-auto">
@@ -55,24 +71,37 @@ export function BlogClient({ posts, allTags }: BlogClientProps) {
       <div className="space-y-4">
         {/* Search Bar */}
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#8E7FA8]" />
+          <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#8E7FA8]" aria-hidden="true" />
           <input
-            type="text"
-            placeholder="Search articles by title or keyword..."
+            type="search"
+            aria-label="Search articles by title, keyword, or tag"
+            placeholder="Search articles by title, keyword, or tag..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-full bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] text-sm text-[#2E2042] dark:text-[#F5F0FF] placeholder-[#8E7FA8] focus:outline-none focus:ring-2 focus:ring-[#9B7CE3]/50 transition-all shadow-sm"
+            className="w-full pl-11 pr-10 py-3 rounded-full bg-white/95 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] text-sm text-[#2E2042] dark:text-[#F5F0FF] placeholder-[#8E7FA8] focus:outline-none focus:ring-2 focus:ring-[#9B7CE3]/50 transition-all shadow-sm"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search query"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#7B6B96] hover:text-[#2E2042] dark:hover:text-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         {/* Tag Pills */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="text-xs text-[#695B82] dark:text-[#B6ABD0] font-semibold flex items-center gap-1 mr-1">
-            <Tag className="w-3 h-3 text-[#9B7CE3]" />
+            <Tag className="w-3 h-3 text-[#9B7CE3]" aria-hidden="true" />
             Tags:
           </span>
           <button
+            type="button"
             onClick={() => setSelectedTag(null)}
+            aria-pressed={selectedTag === null}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
               selectedTag === null
                 ? 'bg-[#5C3B88] text-white dark:bg-[#9B7CE3] dark:text-[#14101D]'
@@ -82,12 +111,14 @@ export function BlogClient({ posts, allTags }: BlogClientProps) {
             All ({posts.length})
           </button>
           {allTags.map((tag) => {
-            const count = posts.filter((p) => p.tags.includes(tag)).length;
+            const count = tagCounts.get(tag) ?? 0;
             const isSelected = selectedTag === tag;
             return (
               <button
+                type="button"
                 key={tag}
                 onClick={() => setSelectedTag(isSelected ? null : tag)}
+                aria-pressed={isSelected}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   isSelected
                     ? 'bg-[#5C3B88] text-white dark:bg-[#9B7CE3] dark:text-[#14101D]'
@@ -145,10 +176,22 @@ export function BlogClient({ posts, allTags }: BlogClientProps) {
             </article>
           ))
         ) : (
-          <div className="p-12 text-center rounded-3xl border border-dashed border-[#D8C7FC] dark:border-[#3A2E54] bg-white/50 dark:bg-[#1D172B]/50">
+          <div className="p-12 text-center rounded-3xl border border-dashed border-[#D8C7FC] dark:border-[#3A2E54] bg-white/50 dark:bg-[#1D172B]/50 space-y-3">
             <p className="text-[#695B82] dark:text-[#B6ABD0] text-sm">
               No articles found matching your filter criteria.
             </p>
+            {(selectedTag !== null || searchQuery !== '') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedTag(null);
+                  setSearchQuery('');
+                }}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#EFE8FC] dark:bg-[#261D3A] text-[#5C3B88] dark:text-[#D8C7FC] hover:bg-[#E2D4FA] dark:hover:bg-[#34284D] transition-colors"
+              >
+                Reset filters
+              </button>
+            )}
           </div>
         )}
       </div>

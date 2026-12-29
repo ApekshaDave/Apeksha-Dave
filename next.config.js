@@ -3,11 +3,12 @@ const isDev = process.env.NODE_ENV === 'development';
 
 const baseCspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline'",
-  "font-src 'self' data:",
+  `script-src 'self' 'unsafe-inline' https://open.spotify.com${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
   `connect-src 'self' blob:${isDev ? ' ws: wss:' : ''}`,
+  "frame-src 'self' https://open.spotify.com",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",

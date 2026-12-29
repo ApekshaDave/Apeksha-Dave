@@ -1,31 +1,10 @@
 import type { Metadata } from 'next';
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { FloatingSapling } from '@/components/FloatingSapling';
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+import { SpotifyMiniPlayer } from '@/components/SpotifyMiniPlayer';
 
 export const metadata: Metadata = {
   title: "Apeksha's Developer Corner ♡",
@@ -48,11 +27,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen flex flex-col antialiased relative bg-[#F8F5FF] dark:bg-[#14101D] text-[#2E2042] dark:text-[#F5F0FF]">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {/* Ambient pastel background glow matching reference without blur-3xl compositing */}
@@ -70,6 +57,7 @@ export default function RootLayout({
 
           <Navbar />
           <FloatingSapling modelUrl="/models/sapling.glb" />
+          <SpotifyMiniPlayer />
           <main
             id="main-content"
             tabIndex={-1}

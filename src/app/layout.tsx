@@ -40,7 +40,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col antialiased relative bg-[#F8F5FF] dark:bg-[#14101D] text-[#2E2042] dark:text-[#F5F0FF]">
+      <body className="min-h-screen flex flex-col antialiased relative overflow-x-hidden bg-[#F8F5FF] dark:bg-[#14101D] text-[#2E2042] dark:text-[#F5F0FF]">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {/* Ambient pastel background glow matching reference without blur-3xl compositing */}
           <div

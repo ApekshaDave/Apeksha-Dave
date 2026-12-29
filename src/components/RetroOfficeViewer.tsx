@@ -459,7 +459,9 @@ export function RetroOfficeViewer({
 
       const maxDim = Math.max(size.x, size.y, size.z) || 3;
       const fovRad = THREE.MathUtils.degToRad(camera.fov);
-      const fitDist = (maxDim * distFactor) / Math.tan(fovRad / 2);
+      const aspect = camera.aspect || 1;
+      const responsiveScale = aspect < 1 ? Math.min(2.15, 1 / Math.max(aspect, 0.46)) : 1;
+      const fitDist = (maxDim * distFactor * responsiveScale) / Math.tan(fovRad / 2);
 
       camera.near = Math.max(0.02, maxDim / 500);
       camera.far = Math.max(150, maxDim * 20);
@@ -968,7 +970,7 @@ export function RetroOfficeViewer({
       {status === 'ready' && !desktopOpen && (
         <nav
           aria-label="Office view switcher"
-          className="absolute top-4 left-5 z-40 flex items-center gap-5"
+          className="absolute top-3 inset-x-3 sm:top-4 sm:left-5 sm:right-auto z-40 flex items-center justify-center sm:justify-start gap-4 sm:gap-5 overflow-x-auto no-scrollbar"
         >
           <button
             type="button"
@@ -996,7 +998,7 @@ export function RetroOfficeViewer({
 
       {/* Centered "Use Monitor" button when zoomed into a monitor */}
       {status === 'ready' && activeMonitor !== 'none' && !desktopOpen && (
-        <div className="absolute bottom-14 left-1/2 -translate-x-1/2 z-40">
+        <div className="absolute bottom-28 sm:bottom-14 left-1/2 -translate-x-1/2 z-40">
           <button
             type="button"
             onClick={() => {
@@ -1048,14 +1050,14 @@ export function RetroOfficeViewer({
       )}
 
       {status === 'ready' && !desktopOpen && (
-        <div className="absolute bottom-4 left-5 right-5 z-40 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <span className="text-[11px] font-mono text-[#6C588C]/85 dark:text-[#B9A7D6]/85">
+        <div className="absolute bottom-20 sm:bottom-4 left-4 right-4 sm:left-5 sm:right-5 z-40 flex items-center justify-center sm:justify-between gap-2 pointer-events-none">
+          <span className="hidden sm:inline text-[11px] font-mono text-[#6C588C]/85 dark:text-[#B9A7D6]/85">
             Click a monitor to explore projects · Click drawers to open · Drag to orbit
           </span>
           <button
             type="button"
             onClick={() => resetViewRef.current?.()}
-            className="pointer-events-auto text-[11px] font-mono font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline"
+            className="pointer-events-auto text-[11px] font-mono font-semibold text-[#5C3B88] dark:text-[#C4B5FD] px-3 py-1 rounded-full bg-[#F7E9E4]/80 dark:bg-[#211B32]/80 sm:bg-transparent sm:dark:bg-transparent sm:p-0 border border-[#DDB7CE]/70 dark:border-[#584268]/70 sm:border-0 backdrop-blur-sm sm:backdrop-blur-none hover:underline"
           >
             Reset View
           </button>

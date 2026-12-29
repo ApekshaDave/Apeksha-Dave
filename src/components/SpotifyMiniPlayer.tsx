@@ -196,12 +196,12 @@ export function SpotifyMiniPlayer() {
   return (
     <aside
       aria-label="Spotify vinyl playlist player"
-      className="fixed bottom-4 left-4 z-40 flex flex-col items-start gap-2.5"
+      className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-40 flex flex-col items-start gap-2.5"
     >
       {/* Compact Spotify Popup (stays mounted after first open so music keeps playing) */}
       {hasOpened && (
         <div
-          className={`w-[272px] rounded-2xl overflow-hidden border border-[#DDB7CE] dark:border-[#584268] bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 shadow-2xl backdrop-blur-md transition-all duration-200 ${
+          className={`w-[min(272px,calc(100vw-1.5rem))] rounded-2xl overflow-hidden border border-[#DDB7CE] dark:border-[#584268] bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 shadow-2xl backdrop-blur-md transition-all duration-200 ${
             open ? 'block opacity-100 translate-y-0' : 'hidden'
           }`}
         >
@@ -255,13 +255,13 @@ export function SpotifyMiniPlayer() {
         onClick={handleVinylClick}
         aria-expanded={open}
         aria-label={open ? 'Hide vinyl playlist' : 'Open vinyl playlist'}
-        className="group relative flex items-center justify-center w-20 h-20 rounded-full bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 border-2 border-[#DDB7CE] dark:border-[#584268] shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all"
+        className="group relative flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 border-2 border-[#DDB7CE] dark:border-[#584268] shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all"
       >
-        <VinylDisc sizeClass="w-16 h-16" spinning={isPlaying} />
+        <VinylDisc sizeClass="w-11 h-11 sm:w-16 sm:h-16" spinning={isPlaying} />
         {/* Tonearm pivots onto record ONLY when playing */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-2 right-1.5 w-6 h-[3.5px] origin-right rounded-full bg-[#A477A8] dark:bg-[#E7B4D0] shadow-sm transition-transform duration-500"
+          className="pointer-events-none absolute top-1.5 right-1 sm:top-2 sm:right-1.5 w-4 sm:w-6 h-[3px] sm:h-[3.5px] origin-right rounded-full bg-[#A477A8] dark:bg-[#E7B4D0] shadow-sm transition-transform duration-500"
           style={{
             transform: isPlaying ? 'rotate(-36deg)' : 'rotate(-72deg)',
           }}

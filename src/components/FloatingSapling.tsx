@@ -422,7 +422,7 @@ export function FloatingSapling({
             triggerJumpRef.current?.();
           }
         }}
-        className="w-[152px] h-[152px] sm:w-[192px] sm:h-[192px] cursor-grab active:cursor-grabbing touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] rounded-full"
+        className="w-[104px] h-[104px] sm:w-[192px] sm:h-[192px] cursor-grab active:cursor-grabbing touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] rounded-full"
       />
 
       {/* Cute Editable Name Tag */}

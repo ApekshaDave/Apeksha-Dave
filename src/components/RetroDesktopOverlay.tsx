@@ -51,6 +51,14 @@ export function RetroDesktopOverlay({
 }: RetroDesktopOverlayProps) {
   const [tab, setTab] = useState<DesktopTab>('projects');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -93,8 +101,10 @@ export function RetroDesktopOverlay({
     ? 'text-white border-b-2 border-[#C4B5FD]'
     : 'text-[#3F2466] border-b-2 border-[#7D58C9]';
 
-  // Use the exact projected 3D monitor glass rectangle so the UI sits ingrained inside the monitor bezel
-  const useProjected = screenRect && screenRect.width >= 180 && screenRect.height >= 140;
+  // On desktop/tablet, project the UI inside the exact 3D monitor glass rectangle.
+  // On narrow mobile screens, use a crisp full-width inset CRT screen so text stays readable.
+  const useProjected =
+    !isMobile && screenRect && screenRect.width >= 180 && screenRect.height >= 140;
   const clampedStyle = useProjected
     ? {
         left: `${Math.round(screenRect.left)}px`,
@@ -107,7 +117,7 @@ export function RetroDesktopOverlay({
   return (
     <div
       className={`pointer-events-none absolute inset-0 z-50 ${
-        useProjected ? '' : 'flex items-center justify-center p-4 sm:p-10'
+        useProjected ? '' : 'flex items-center justify-center p-3 pb-24 sm:p-10'
       }`}
     >
       <div
@@ -115,7 +125,7 @@ export function RetroDesktopOverlay({
         aria-label={isDarkScreen ? 'Dark Monitor Screen' : 'White Monitor Screen'}
         style={clampedStyle}
         className={`pointer-events-auto animate-crtPowerOn relative rounded-none overflow-hidden flex flex-col font-mono ${screenStyle} ${
-          useProjected ? 'absolute' : 'w-[min(86%,520px)] h-[min(60vh,400px)]'
+          useProjected ? 'absolute' : 'w-full max-w-[520px] h-full max-h-[680px] sm:w-[min(86%,520px)] sm:h-[min(60vh,400px)]'
         }`}
       >
         {/* Subtle CRT Scanline Sheen */}

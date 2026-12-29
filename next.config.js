@@ -7,7 +7,7 @@ const baseCspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob:",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' blob:${isDev ? ' ws: wss:' : ''}`,
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",

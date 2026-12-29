@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { FloatingSapling } from '@/components/FloatingSapling';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -68,6 +69,7 @@ export default function RootLayout({
           </a>
 
           <Navbar />
+          <FloatingSapling modelUrl="/models/sapling.glb" />
           <main
             id="main-content"
             tabIndex={-1}

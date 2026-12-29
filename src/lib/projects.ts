@@ -74,27 +74,5 @@ export const projectsData: Project[] = [
     featured: true,
     category: 'Cybersecurity',
   },
-  {
-    id: 'aqi-dashboard',
-    title: 'Real-Time Local AQI Monitoring Dashboard',
-    subtitle: 'Hackathon — GDG × Hack2Skill',
-    description:
-      'Led a cross-functional team to build a live air quality dashboard aggregating hyperlocal sensor data.',
-    highlights: [
-      'Automatic pollutant threshold alerts',
-      'Owned sprint planning, task delegation, live demo prep, and stakeholder presentation',
-      'Awarded Certificate of Participation',
-    ],
-    techStack: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'Python',
-      'IoT sensor integration',
-    ],
-    githubUrl: 'https://github.com/ApekshaDave',
-    featured: true,
-    category: 'AI/ML',
-  },
 ];
 

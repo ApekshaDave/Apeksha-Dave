@@ -98,7 +98,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F5FF]/80 dark:bg-[#14101D]/85 border-b border-[#ECE4FB]/70 dark:border-[#281F3A]/80 transition-colors duration-200"
+      className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F5FF]/80 dark:bg-[#14101D]/85 border-b border-[#ECE4FB]/70 dark:border-[#281F3A]/80 transition-all duration-300 ease-out"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
         {/* Brand / Logo */}

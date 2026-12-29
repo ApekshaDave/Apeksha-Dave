@@ -353,6 +353,70 @@ export function RetroOfficeViewer({
     const whiteScreenTex = createLiveMonitorTexture('white');
     const darkScreenTex = createLiveMonitorTexture('dark');
 
+    // Painted morning sunrise sky gradient background (used in light mode only)
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 512;
+    skyCanvas.height = 512;
+    const skyCtx = skyCanvas.getContext('2d')!;
+    const skyGrad = skyCtx.createLinearGradient(0, 0, 0, 512);
+    skyGrad.addColorStop(0, '#C7E6FF');
+    skyGrad.addColorStop(0.45, '#FBEFE2');
+    skyGrad.addColorStop(0.8, '#FFE1C6');
+    skyGrad.addColorStop(1, '#F6C8BE');
+    skyCtx.fillStyle = skyGrad;
+    skyCtx.fillRect(0, 0, 512, 512);
+    // Soft glowing morning sun orb in top-right sky
+    const sunGrad = skyCtx.createRadialGradient(420, 95, 10, 420, 95, 190);
+    sunGrad.addColorStop(0, 'rgba(255, 249, 224, 0.95)');
+    sunGrad.addColorStop(0.35, 'rgba(255, 223, 166, 0.55)');
+    sunGrad.addColorStop(1, 'rgba(255, 223, 166, 0)');
+    skyCtx.fillStyle = sunGrad;
+    skyCtx.fillRect(0, 0, 512, 512);
+    const morningSkyTex = new THREE.CanvasTexture(skyCanvas);
+    morningSkyTex.colorSpace = THREE.SRGBColorSpace;
+
+    // Painted starry night sky gradient background (used in dark mode only)
+    const nightCanvas = document.createElement('canvas');
+    nightCanvas.width = 512;
+    nightCanvas.height = 512;
+    const nCtx = nightCanvas.getContext('2d')!;
+    const nightGrad = nCtx.createLinearGradient(0, 0, 0, 512);
+    nightGrad.addColorStop(0, '#140F24');
+    nightGrad.addColorStop(0.42, '#241C3A');
+    nightGrad.addColorStop(0.76, '#3C2A52');
+    nightGrad.addColorStop(1, '#583C68');
+    nCtx.fillStyle = nightGrad;
+    nCtx.fillRect(0, 0, 512, 512);
+    const nightSkyTex = new THREE.CanvasTexture(nightCanvas);
+    nightSkyTex.colorSpace = THREE.SRGBColorSpace;
+
+    // Gentle floating golden morning dust motes around the desks (light mode only)
+    const moteCount = 70;
+    const motePositions = new Float32Array(moteCount * 3);
+    const moteBaseY = new Float32Array(moteCount);
+    const motePhase = new Float32Array(moteCount);
+    for (let i = 0; i < moteCount; i++) {
+      const x = 3.6 + Math.random() * 2.8;
+      const y = 0.4 + Math.random() * 1.9;
+      const z = 2.6 + Math.random() * 2.6;
+      motePositions[i * 3] = x;
+      motePositions[i * 3 + 1] = y;
+      motePositions[i * 3 + 2] = z;
+      moteBaseY[i] = y;
+      motePhase[i] = Math.random() * Math.PI * 2;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xffe8a3,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.8,
+      depthWrite: false,
+    });
+    const morningMotes = new THREE.Points(moteGeo, moteMat);
+    scene.add(morningMotes);
+
     let loadedRoot: THREE.Object3D | null = null;
     let cancelled = false;
     let whiteGlassMat: THREE.MeshStandardMaterial | null = null;
@@ -381,14 +445,39 @@ export function RetroOfficeViewer({
 
     const applyTheme = () => {
       const darkNow = document.documentElement.classList.contains('dark');
-      scene.background = new THREE.Color(darkNow ? '#211B32' : '#F7E9E4');
-      hemiLight.color.set(darkNow ? '#E7B4D0' : '#F7E9E4');
-      hemiLight.groundColor.set(darkNow ? '#342747' : '#D8B58D');
-      hemiLight.intensity = darkNow ? 0.95 : 1.18;
-      keyLight.color.set(darkNow ? '#E7B4D0' : '#F7E9E4');
-      keyLight.intensity = darkNow ? 0.9 : 1.4;
-      fillLight.color.set(darkNow ? '#A477A8' : '#DDB7CE');
-      fillLight.intensity = darkNow ? 0.72 : 0.78;
+      if (darkNow) {
+        // Dreamy starry night atmosphere with moonlight & glowing yellow lamps
+        scene.background = nightSkyTex;
+        scene.fog = null;
+        morningMotes.visible = true;
+        moteMat.color.set(0xe7c8ff);
+        moteMat.opacity = 0.72;
+        hemiLight.color.set('#E7B4D0');
+        hemiLight.groundColor.set('#342747');
+        hemiLight.intensity = 0.9;
+        keyLight.color.set('#D8C7FF');
+        keyLight.position.set(12, 8.5, 9);
+        keyLight.intensity = 0.95;
+        fillLight.color.set('#A477A8');
+        fillLight.intensity = 0.68;
+        renderer.toneMappingExposure = 1.06;
+      } else {
+        // Bright golden sunrise morning atmosphere
+        scene.background = morningSkyTex;
+        scene.fog = null;
+        morningMotes.visible = true;
+        moteMat.color.set(0xffe8a3);
+        moteMat.opacity = 0.8;
+        hemiLight.color.set('#DDF0FF');
+        hemiLight.groundColor.set('#E8BE8B');
+        hemiLight.intensity = 1.15;
+        keyLight.color.set('#FFCF80');
+        keyLight.position.set(13, 6.5, 8);
+        keyLight.intensity = 2.1;
+        fillLight.color.set('#FFC4C8');
+        fillLight.intensity = 0.55;
+        renderer.toneMappingExposure = 1.16;
+      }
       // Turn desk lamps ON with warm yellow light in night mode, OFF in day mode
       const lampIntensity = darkNow ? 2.6 : 0;
       lampLight1.intensity = lampIntensity;
@@ -460,7 +549,7 @@ export function RetroOfficeViewer({
       const maxDim = Math.max(size.x, size.y, size.z) || 3;
       const fovRad = THREE.MathUtils.degToRad(camera.fov);
       const aspect = camera.aspect || 1;
-      const responsiveScale = aspect < 1 ? Math.min(2.15, 1 / Math.max(aspect, 0.46)) : 1;
+      const responsiveScale = aspect < 1 ? Math.min(1.42, 1 / Math.max(aspect, 0.7)) : 1;
       const fitDist = (maxDim * distFactor * responsiveScale) / Math.tan(fovRad / 2);
 
       camera.near = Math.max(0.02, maxDim / 500);
@@ -703,9 +792,9 @@ export function RetroOfficeViewer({
 
         const applyDefaultOfficeView = (immediate = false) => {
           if (!officeBox.isEmpty()) {
-            animateToBox(officeBox, 0.41, 0.72, 0.4, 0.76, immediate, true);
+            animateToBox(officeBox, 0.29, 0.72, 0.4, 0.76, immediate, true);
           } else {
-            animateToBox(fullBox, 0.7, 0.72, 0.44, 0.76, immediate, true);
+            animateToBox(fullBox, 0.55, 0.72, 0.44, 0.76, immediate, true);
           }
         };
 
@@ -884,6 +973,16 @@ export function RetroOfficeViewer({
         });
       });
 
+      // Gently drift morning sunlit dust motes
+      if (morningMotes.visible) {
+        const posAttr = moteGeo.getAttribute('position') as THREE.BufferAttribute;
+        const t = now * 0.0006;
+        for (let i = 0; i < moteCount; i++) {
+          posAttr.setY(i, moteBaseY[i] + Math.sin(t + motePhase[i]) * 0.09);
+        }
+        posAttr.needsUpdate = true;
+      }
+
       controls.update();
       renderer.render(scene, camera);
 
@@ -927,6 +1026,10 @@ export function RetroOfficeViewer({
       controls.dispose();
       whiteScreenTex.dispose();
       darkScreenTex.dispose();
+      morningSkyTex.dispose();
+      nightSkyTex.dispose();
+      moteGeo.dispose();
+      moteMat.dispose();
       envTarget.dispose();
       pmremGenerator.dispose();
       if (loadedRoot) {
@@ -964,6 +1067,26 @@ export function RetroOfficeViewer({
         className="w-full h-full cursor-grab active:cursor-grabbing"
         role="img"
         aria-label="Full-screen 90s Retro Office Setup — click a monitor to zoom in closely, drag to orbit, scroll to zoom"
+      />
+
+      {/* Diagonal golden morning sun rays in light mode */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 dark:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 50% at 88% 8%, rgba(255, 224, 150, 0.42) 0%, rgba(255, 228, 196, 0.16) 45%, transparent 78%), linear-gradient(128deg, transparent 35%, rgba(255, 240, 196, 0.18) 50%, rgba(255, 244, 214, 0.06) 62%, transparent 72%)',
+        }}
+      />
+
+      {/* Soft lavender moonlight beams in night mode */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 hidden dark:block"
+        style={{
+          background:
+            'radial-gradient(ellipse 58% 48% at 88% 8%, rgba(224, 196, 255, 0.24) 0%, rgba(164, 119, 168, 0.12) 45%, transparent 78%), linear-gradient(128deg, transparent 36%, rgba(224, 196, 255, 0.1) 52%, rgba(231, 180, 208, 0.04) 64%, transparent 74%)',
+        }}
       />
 
       {/* Clean unboxed monitor switcher */}

@@ -176,6 +176,32 @@ export default function HomePage() {
                 <BookOpen className="w-4 h-4 text-[#5C3B88] dark:text-[#C4B5FD]" aria-hidden="true" />
                 <span>Read My Blogs</span>
               </Link>
+
+              {/* Cute Interactive 3D Desktop Shortcut Icon */}
+              <Link
+                href="/projects"
+                title="Open Interactive 3D Projects Desk"
+                aria-label="Open interactive 3D Projects desktop"
+                className="group inline-flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 border border-[#DDB7CE] dark:border-[#584268] shadow-sm hover:shadow-md hover:border-[#9B7CE3] dark:hover:border-[#E7B4D0] motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
+              >
+                <span className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#EDE3FC] to-[#F7E5F0] dark:from-[#342747] dark:to-[#584268] border border-white/70 dark:border-[#A477A8]/50">
+                  <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-[#5C3B88] dark:text-[#E7B4D0]" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.9" />
+                    <path d="M8 20h8M12 16v4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                    <circle cx="8" cy="10" r="1" fill="currentColor" />
+                    <path d="M11 10h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#7D58C9] dark:bg-[#E7B4D0] ring-2 ring-[#F7E9E4] dark:ring-[#211B32] animate-pulse" />
+                </span>
+                <span className="flex flex-col leading-tight pr-0.5">
+                  <span className="text-[11px] font-mono font-bold text-[#2E2042] dark:text-[#F7E9E4] group-hover:text-[#5C3B88] dark:group-hover:text-[#E7B4D0] transition-colors">
+                    3D Desk
+                  </span>
+                  <span className="text-[9.5px] font-mono text-[#6C588C] dark:text-[#C5BADB]">
+                    Interactive ↗
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
 

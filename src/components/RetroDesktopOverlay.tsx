@@ -116,13 +116,15 @@ export function RetroDesktopOverlay({
 
   return (
     <div
-      className={`pointer-events-none absolute inset-0 z-50 ${
+      onClick={onClose}
+      className={`pointer-events-auto absolute inset-0 z-50 ${
         useProjected ? '' : 'flex items-center justify-center p-3 pb-24 sm:p-10'
       }`}
     >
       <div
         role="region"
         aria-label={isDarkScreen ? 'Dark Monitor Screen' : 'White Monitor Screen'}
+        onClick={(e) => e.stopPropagation()}
         style={clampedStyle}
         className={`pointer-events-auto animate-crtPowerOn relative rounded-none overflow-hidden flex flex-col font-mono ${screenStyle} ${
           useProjected ? 'absolute' : 'w-full max-w-[520px] h-full max-h-[680px] sm:w-[min(86%,520px)] sm:h-[min(60vh,400px)]'

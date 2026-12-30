@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from 'next-themes';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -156,6 +157,50 @@ function createLiveMonitorTexture(variant: 'white' | 'dark'): THREE.CanvasTextur
   return tex;
 }
 
+// Lift a dark baked color map to bright neutral grayscale so mat.color produces
+// accurate pastel/white colors WHILE preserving 100% of the original grain & detail!
+const liftedTexCache = new WeakMap<THREE.Texture, THREE.CanvasTexture>();
+function liftTextureToLightLuma(srcTex: THREE.Texture | null): THREE.Texture | null {
+  if (!srcTex || !srcTex.image) return srcTex;
+  const cached = liftedTexCache.get(srcTex);
+  if (cached) return cached;
+  try {
+    const img = srcTex.image as HTMLImageElement | ImageBitmap;
+    const w = Math.min(512, (img as HTMLImageElement).width || 256);
+    const h = Math.min(512, (img as HTMLImageElement).height || 256);
+    if (w <= 0 || h <= 0) return srcTex;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return srcTex;
+    ctx.drawImage(img as CanvasImageSource, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      // Preserve real texture contrast while lifting dark bases to neutral bright range
+      const lifted = Math.min(255, Math.round(188 + (gray / 255) * 67));
+      d[i] = lifted;
+      d[i + 1] = lifted;
+      d[i + 2] = lifted;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    const nextTex = new THREE.CanvasTexture(canvas);
+    nextTex.colorSpace = THREE.SRGBColorSpace;
+    nextTex.flipY = srcTex.flipY;
+    nextTex.wrapS = srcTex.wrapS;
+    nextTex.wrapT = srcTex.wrapT;
+    nextTex.repeat.copy(srcTex.repeat);
+    nextTex.offset.copy(srcTex.offset);
+    nextTex.needsUpdate = true;
+    liftedTexCache.set(srcTex, nextTex);
+    return nextTex;
+  } catch {
+    return srcTex;
+  }
+}
+
 // Morning palette: #F7E9E4, #EBC5C5, #DDB7CE, #CDBBD9, #D8B58D
 // Night palette:   #211B32, #342747, #584268, #A477A8, #E7B4D0
 const WEBSITE_THEME_PALETTE: Record<string, { light: string; dark?: string }> = {
@@ -197,13 +242,13 @@ const WEBSITE_THEME_PALETTE: Record<string, { light: string; dark?: string }> = 
   'Fan_Metal.001': { light: '#CDBBD9', dark: '#584268' },
   'Fan_Head': { light: '#EBC5C5', dark: '#A477A8' },
 
-  'Creme Lamp': { light: '#D8B58D', dark: '#A477A8' },
-  'White Lamp': { light: '#EBC5C5', dark: '#E7B4D0' },
-  'Black Lamp': { light: '#DDB7CE', dark: '#A477A8' },
+  'Creme Lamp': { light: '#F4C2D7', dark: '#E7B4D0' },
+  'White Lamp': { light: '#F7E9E4', dark: '#E7B4D0' },
+  'Black Lamp': { light: '#D4C0E8', dark: '#A477A8' },
 
-  'Binder red': { light: '#EBC5C5', dark: '#E7B4D0' },
-  'Binder Blue': { light: '#CDBBD9', dark: '#A477A8' },
-  'Binder Black': { light: '#584268', dark: '#342747' },
+  'Binder red': { light: '#F4B6CC', dark: '#D18BA7' },
+  'Binder Blue': { light: '#C7D2FE', dark: '#8FA0DC' },
+  'Binder Black': { light: '#B9A3D1', dark: '#7E6899' },
   Mug: { light: '#EBC5C5', dark: '#E7B4D0' },
   'Mug 2': { light: '#CDBBD9', dark: '#A477A8' },
   'Mug 3': { light: '#F7E9E4', dark: '#E7B4D0' },
@@ -212,10 +257,10 @@ const WEBSITE_THEME_PALETTE: Record<string, { light: string; dark?: string }> = 
   'Clock Back': { light: '#584268', dark: '#342747' },
   'Cardboard Box': { light: '#D8B58D', dark: '#584268' },
   'Cardboard Box White': { light: '#F7E9E4', dark: '#A477A8' },
-  Note: { light: '#EBC5C5', dark: '#E7B4D0' },
-  'Note.001': { light: '#DDB7CE', dark: '#A477A8' },
-  Files: { light: '#CDBBD9', dark: '#584268' },
-  'Files.001': { light: '#EBC5C5', dark: '#A477A8' },
+  Note: { light: '#FCE1EC', dark: '#E7B4D0' },
+  'Note.001': { light: '#E7D8F5', dark: '#B9A3D1' },
+  Files: { light: '#F6D1DF', dark: '#D9A7BE' },
+  'Files.001': { light: '#D7E6F5', dark: '#9FB4CF' },
   Black: { light: '#342747', dark: '#211B32' },
   'Black.001': { light: '#342747', dark: '#211B32' },
 };
@@ -228,6 +273,12 @@ export function RetroOfficeViewer({
   const focusMonitorRef = useRef<((which: MonitorFocus, deep?: boolean) => void) | null>(null);
   const desktopOpenRef = useRef(false);
   const activeMonitorRef = useRef<MonitorFocus>('none');
+  const { setTheme } = useTheme();
+  const toggleThemeRef = useRef<() => void>(() => {});
+  toggleThemeRef.current = () => {
+    const isDarkNow = document.documentElement.classList.contains('dark');
+    setTheme(isDarkNow ? 'light' : 'dark');
+  };
 
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [progress, setProgress] = useState<number>(0);
@@ -235,6 +286,7 @@ export function RetroOfficeViewer({
   const [activeMonitor, setActiveMonitor] = useState<MonitorFocus>('none');
   const [desktopOpen, setDesktopOpen] = useState(false);
   const [screenRect, setScreenRect] = useState<ScreenRect | null>(null);
+  const [hoverTip, setHoverTip] = useState<{ text: string; x: number; y: number } | null>(null);
 
   const headerHidden = activeMonitor !== 'none' || desktopOpen;
 
@@ -422,7 +474,71 @@ export function RetroOfficeViewer({
     let whiteGlassMat: THREE.MeshStandardMaterial | null = null;
     let darkGlassMat: THREE.MeshStandardMaterial | null = null;
     const lampMaterials: THREE.MeshStandardMaterial[] = [];
+    const lampClickable: THREE.Object3D[] = [];
     const themedMaterials: THREE.MeshStandardMaterial[] = [];
+    const customOverrideMaterials: Array<{
+      mat: THREE.MeshStandardMaterial;
+      light: string;
+      dark: string;
+    }> = [];
+
+    // Cozy pastel wood-plank diorama floor right underneath the office setup
+    const createFloorTexture = () => {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d')!;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 512, 512);
+      const plankH = 64;
+      for (let row = 0; row < 8; row++) {
+        const y = row * plankH;
+        const shade = row % 2 === 0 ? 248 : 238;
+        ctx.fillStyle = `rgb(${shade}, ${shade - 4}, ${shade - 8})`;
+        ctx.fillRect(0, y, 512, plankH);
+        // Subtle wood grain lines
+        ctx.fillStyle = 'rgba(180, 155, 165, 0.14)';
+        for (let g = 0; g < 6; g++) {
+          ctx.fillRect(0, y + 6 + g * 9, 512, 1.5);
+        }
+        // Horizontal plank seam
+        ctx.fillStyle = 'rgba(120, 96, 118, 0.18)';
+        ctx.fillRect(0, y, 512, 2);
+        // Staggered vertical seam
+        const vx = ((row * 173 + 90) % 440) + 36;
+        ctx.fillRect(vx, y, 2, plankH);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    };
+    const floorTex = createFloorTexture();
+    const floorTopMat = new THREE.MeshStandardMaterial({
+      map: floorTex,
+      color: '#F5E4DC',
+      roughness: 0.78,
+      metalness: 0.04,
+    });
+    const floorSideMat = new THREE.MeshStandardMaterial({
+      color: '#DFC5D2',
+      roughness: 0.85,
+      metalness: 0.02,
+    });
+    const floorGeo = new THREE.BoxGeometry(4.2, 0.07, 4.2);
+    const floorMesh = new THREE.Mesh(floorGeo, [
+      floorSideMat,
+      floorSideMat,
+      floorTopMat,
+      floorSideMat,
+      floorSideMat,
+      floorSideMat,
+    ]);
+    floorMesh.receiveShadow = true;
+    floorMesh.visible = false;
+    scene.add(floorMesh);
     const whiteMonitorMeshes: THREE.Object3D[] = [];
     const darkMonitorMeshes: THREE.Object3D[] = [];
     const drawerItems: Array<{
@@ -511,6 +627,17 @@ export function RetroOfficeViewer({
           mat.needsUpdate = true;
         }
       });
+
+      customOverrideMaterials.forEach(({ mat, light, dark }) => {
+        mat.color.set(darkNow ? dark : light);
+        mat.needsUpdate = true;
+      });
+
+      // Match diorama floor planks to morning/night themes
+      floorTopMat.color.set(darkNow ? '#342747' : '#F6E6DF');
+      floorSideMat.color.set(darkNow ? '#211B32' : '#DFC3D0');
+      floorTopMat.needsUpdate = true;
+      floorSideMat.needsUpdate = true;
     };
 
     applyTheme();
@@ -670,6 +797,12 @@ export function RetroOfficeViewer({
             foundPapers.push({ cleanNm, node });
           }
 
+          // Collect desk lamps inside Node_* wrappers so clicking toggles night/morning mode
+          if (cleanNm.includes('lamp')) {
+            node.userData.isLamp = true;
+            lampClickable.push(node);
+          }
+
           // Interactive desk & filing cabinet drawers (slide straight in/out along world X)
           const isDeskDrawer =
             cleanNm === 'bottom_drawer001' ||
@@ -772,7 +905,58 @@ export function RetroOfficeViewer({
                 return;
               }
 
+              // Override the WHITE-MONITOR side desk (white) & chair (pinkish) directly by world position
+              // (placed BEFORE seenMats check so traversal order never skips it!)
+              if (
+                mesh.visible &&
+                std.color &&
+                (std.name === 'Table' ||
+                  std.name === 'Office_Chair_Leather.001' ||
+                  std.name === 'Office_Chair_Plastic.001')
+              ) {
+                const mb = new THREE.Box3().setFromObject(mesh);
+                const mc = new THREE.Vector3();
+                mb.getCenter(mc);
+                if (mc.x >= 5.0 && mc.x <= 7.0 && mc.z >= 1.9 && mc.z <= 6.2) {
+                  // Keep ALL original texture maps (normalMap, roughnessMap, bumpMap) and lift
+                  // the base color map to neutral light grayscale so pastel/white tints truly show!
+                  const cloned = std.clone();
+                  if (cloned.map) {
+                    cloned.map = liftTextureToLightLuma(cloned.map);
+                  }
+                  if (std.name === 'Table') {
+                    customOverrideMaterials.push({
+                      mat: cloned,
+                      light: '#FFFFFF',
+                      dark: '#ECE6F2',
+                    });
+                  } else if (std.name === 'Office_Chair_Leather.001') {
+                    customOverrideMaterials.push({
+                      mat: cloned,
+                      light: '#FFC2DC',
+                      dark: '#F59AC4',
+                    });
+                  } else if (std.name === 'Office_Chair_Plastic.001') {
+                    customOverrideMaterials.push({
+                      mat: cloned,
+                      light: '#F7B4D1',
+                      dark: '#E68FB8',
+                    });
+                  }
+                  if (Array.isArray(mesh.material)) {
+                    const nextArr = [...mesh.material];
+                    const idx = nextArr.indexOf(m);
+                    if (idx >= 0) nextArr[idx] = cloned;
+                    mesh.material = nextArr;
+                  } else {
+                    mesh.material = cloned;
+                  }
+                  return;
+                }
+              }
+
               if (!std.color || seenMats.has(std)) return;
+
               seenMats.add(std);
               if (
                 std.name === 'Black Lamp' ||
@@ -782,6 +966,21 @@ export function RetroOfficeViewer({
                 lampMaterials.push(std);
               }
               if (WEBSITE_THEME_PALETTE[std.name]) {
+                // Lift dark baked file/binder/lamp textures so pastel colors show accurately with full grain
+                if (
+                  std.map &&
+                  (std.name === 'Files' ||
+                    std.name === 'Files.001' ||
+                    std.name === 'Binder red' ||
+                    std.name === 'Binder Blue' ||
+                    std.name === 'Binder Black' ||
+                    std.name === 'Black Lamp' ||
+                    std.name === 'Creme Lamp' ||
+                    std.name === 'White Lamp')
+                ) {
+                  std.map = liftTextureToLightLuma(std.map);
+                  std.needsUpdate = true;
+                }
                 themedMaterials.push(std);
               }
             });
@@ -789,6 +988,21 @@ export function RetroOfficeViewer({
         });
 
         applyTheme();
+
+        // Position the pastel wood-plank diorama floor right beneath the desk & chairs
+        if (!officeBox.isEmpty()) {
+          const officeSize = new THREE.Vector3();
+          const officeCenter = new THREE.Vector3();
+          officeBox.getSize(officeSize);
+          officeBox.getCenter(officeCenter);
+          floorMesh.scale.set(
+            (officeSize.x + 1.35) / 4.2,
+            1,
+            (officeSize.z + 1.35) / 4.2
+          );
+          floorMesh.position.set(officeCenter.x, officeBox.min.y - 0.036, officeCenter.z);
+          floorMesh.visible = true;
+        }
 
         const applyDefaultOfficeView = (immediate = false) => {
           if (!officeBox.isEmpty()) {
@@ -847,6 +1061,7 @@ export function RetroOfficeViewer({
     ):
       | { kind: 'monitor'; which: MonitorFocus }
       | { kind: 'drawer'; index: number }
+      | { kind: 'lamp' }
       | { kind: 'none' } => {
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -857,6 +1072,7 @@ export function RetroOfficeViewer({
         ...whiteMonitorMeshes,
         ...darkMonitorMeshes,
         ...drawerItems.map((d) => d.obj),
+        ...lampClickable,
       ];
       if (targets.length === 0) return { kind: 'none' };
       const hits = raycaster.intersectObjects(targets, true);
@@ -866,6 +1082,9 @@ export function RetroOfficeViewer({
       while (curr) {
         if (typeof curr.userData?.drawerIndex === 'number') {
           return { kind: 'drawer', index: curr.userData.drawerIndex };
+        }
+        if (curr.userData?.isLamp) {
+          return { kind: 'lamp' };
         }
         if (curr.userData?.monitorType === 'white') {
           return { kind: 'monitor', which: 'white' };
@@ -892,19 +1111,57 @@ export function RetroOfficeViewer({
           item.isOpen = !item.isOpen;
           playDrawerSound(item.isOpen);
         }
+      } else if (hit.kind === 'lamp') {
+        toggleThemeRef.current();
       } else if (hit.kind === 'monitor') {
         focusMonitorRef.current?.(hit.which, false);
+      } else if (activeMonitorRef.current !== 'none') {
+        // Clicking outside the zoomed-in monitor returns smoothly to Full Setup
+        resetViewRef.current?.();
       }
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (desktopOpenRef.current) {
+        setHoverTip(null);
+        renderer.domElement.style.cursor = 'grab';
+        return;
+      }
       const hit = getInteractiveHit(e.clientX, e.clientY);
       renderer.domElement.style.cursor = hit.kind !== 'none' ? 'pointer' : 'grab';
+      if (hit.kind === 'none') {
+        setHoverTip(null);
+        return;
+      }
+      const rect = renderer.domElement.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      let text = '';
+      if (hit.kind === 'monitor') {
+        text =
+          hit.which === 'white'
+            ? 'White Monitor · Click to explore'
+            : 'Dark Monitor · Click to explore';
+      } else if (hit.kind === 'drawer') {
+        const item = drawerItems[hit.index];
+        text = item?.isOpen ? 'Drawer · Click to close' : 'Drawer · Click to open';
+      } else if (hit.kind === 'lamp') {
+        const isDarkNow = document.documentElement.classList.contains('dark');
+        text = isDarkNow
+          ? 'Lamp · Click for Morning Mode'
+          : 'Lamp · Click for Night Mode';
+      }
+      setHoverTip({ text, x, y });
+    };
+
+    const onPointerLeave = () => {
+      setHoverTip(null);
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
     renderer.domElement.addEventListener('pointermove', onPointerMove);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
     const projectBoxToScreenRect = (box: THREE.Box3): ScreenRect | null => {
       if (box.isEmpty()) return null;
@@ -1022,12 +1279,17 @@ export function RetroOfficeViewer({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       themeObserver.disconnect();
       controls.dispose();
       whiteScreenTex.dispose();
       darkScreenTex.dispose();
       morningSkyTex.dispose();
       nightSkyTex.dispose();
+      floorTex.dispose();
+      floorTopMat.dispose();
+      floorSideMat.dispose();
+      floorGeo.dispose();
       moteGeo.dispose();
       moteMat.dispose();
       envTarget.dispose();
@@ -1119,6 +1381,20 @@ export function RetroOfficeViewer({
         </nav>
       )}
 
+      {/* Small floating hover tooltip for every interactive 3D element */}
+      {status === 'ready' && hoverTip && !desktopOpen && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute z-50 px-2.5 py-1 rounded-full text-[10.5px] font-mono font-semibold whitespace-nowrap bg-[#FAF2F6]/95 dark:bg-[#211B32]/95 text-[#3F2466] dark:text-[#F7E9E4] border border-[#DDB7CE] dark:border-[#A477A8]/70 shadow-lg backdrop-blur-md transition-opacity duration-150"
+          style={{
+            left: `${Math.min(Math.max(12, hoverTip.x + 14), window.innerWidth - 230)}px`,
+            top: `${Math.max(12, hoverTip.y - 34)}px`,
+          }}
+        >
+          {hoverTip.text}
+        </div>
+      )}
+
       {/* Centered "Use Monitor" button when zoomed into a monitor */}
       {status === 'ready' && activeMonitor !== 'none' && !desktopOpen && (
         <div className="absolute bottom-28 sm:bottom-14 left-1/2 -translate-x-1/2 z-40">
@@ -1144,10 +1420,7 @@ export function RetroOfficeViewer({
         variant={activeMonitor === 'dark' ? 'dark' : 'white'}
         screenRect={screenRect}
         onClose={() => {
-          setDesktopOpen(false);
-          if (activeMonitor !== 'none') {
-            focusMonitorRef.current?.(activeMonitor, false);
-          }
+          resetViewRef.current?.();
         }}
       />
 
@@ -1155,7 +1428,7 @@ export function RetroOfficeViewer({
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-3 bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 backdrop-blur-sm text-[#584268] dark:text-[#E7B4D0] font-mono text-xs p-6 text-center">
           <div className="w-10 h-10 rounded-full border-2 border-[#D8C7FC] border-t-[#7D58C9] animate-spin" />
           <p className="font-semibold">
-            Loading 90s Retro Office{progress > 0 ? ` · ${progress}%` : '...'}
+            Loading My Desk{progress > 0 ? ` · ${progress}%` : '...'}
           </p>
           <div className="w-48 h-1.5 rounded-full bg-[#E3D6FA] dark:bg-[#2F2445] overflow-hidden">
             <div

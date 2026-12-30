@@ -4,11 +4,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Terminal,
   Database,
-  FolderGit2,
 } from 'lucide-react';
-import { projectsData } from '@/lib/projects';
 
 function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -31,6 +28,7 @@ function SparkleIcon({ className = 'w-5 h-5' }: { className?: string }) {
 const techStack = [
   {
     name: 'C',
+    href: 'https://en.cppreference.com/w/c',
     icon: (
       <span className="w-4 h-4 rounded-full bg-[#5C6BC0] text-white text-[10px] font-bold flex items-center justify-center">
         C
@@ -39,6 +37,7 @@ const techStack = [
   },
   {
     name: 'Python',
+    href: 'https://docs.python.org/3/',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <path
@@ -54,6 +53,7 @@ const techStack = [
   },
   {
     name: 'TypeScript',
+    href: 'https://www.typescriptlang.org/docs/',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178C6" />
@@ -66,6 +66,7 @@ const techStack = [
   },
   {
     name: 'React',
+    href: 'https://react.dev/',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <circle cx="12" cy="12" r="2.1" fill="#38BDF8" />
@@ -77,6 +78,7 @@ const techStack = [
   },
   {
     name: 'Tailwind CSS',
+    href: 'https://tailwindcss.com/docs',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <path
@@ -88,6 +90,7 @@ const techStack = [
   },
   {
     name: 'FastAPI',
+    href: 'https://fastapi.tiangolo.com/',
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <circle cx="12" cy="12" r="10" fill="#05998B" />
@@ -97,6 +100,7 @@ const techStack = [
   },
   {
     name: 'Next.js',
+    href: 'https://nextjs.org/docs',
     icon: (
       <span className="w-4 h-4 rounded-full bg-[#2E2042] dark:bg-[#F5F0FF] text-white dark:text-[#14101D] text-[10px] font-bold flex items-center justify-center">
         N
@@ -105,6 +109,7 @@ const techStack = [
   },
   {
     name: 'Node.js',
+    href: 'https://nodejs.org/docs/latest/api/',
     icon: (
       <span className="w-4 h-4 rounded-full bg-[#339933] text-white text-[9px] font-bold flex items-center justify-center">
         JS
@@ -113,15 +118,15 @@ const techStack = [
   },
   {
     name: 'PostgreSQL',
+    href: 'https://www.postgresql.org/docs/',
     icon: <Database className="w-4 h-4 text-[#336791]" />,
   },
 ];
 
 export default function HomePage() {
-  const featuredPreview = projectsData.slice(0, 2);
-
   return (
     <div className="space-y-12 sm:space-y-16 relative">
+      {/* HERO SECTION */}
       {/* HERO SECTION */}
       <section className="relative pt-2 md:pt-4 pb-2 sm:pb-4">
         {/* Subtle decorative grid on left & dots on right */}
@@ -162,11 +167,22 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/projects"
-                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] text-sm font-semibold shadow-md shadow-lavender-500/20 motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-3 pl-3 pr-5 py-2 rounded-full bg-[#5C3B88] hover:bg-[#492D70] dark:bg-[#9B7CE3] dark:hover:bg-[#B89CF8] text-white dark:text-[#14101D] shadow-md shadow-lavender-500/20 motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3] focus-visible:ring-offset-2"
               >
-                <Terminal className="w-4 h-4" aria-hidden="true" />
-                <span>Explore Projects</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/15 dark:bg-[#14101D]/15 border border-white/25 dark:border-[#14101D]/20">
+                  <svg viewBox="0 0 24 24" fill="none" className="w-4.5 h-4.5 w-[18px] h-[18px]" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.9" />
+                    <path d="M8 20h8M12 16v4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                    <circle cx="8" cy="10" r="1" fill="currentColor" />
+                    <path d="M11 10h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                  <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#E7B4D0] dark:bg-[#211B32] ring-2 ring-[#5C3B88] dark:ring-[#9B7CE3] animate-pulse" />
+                </span>
+                <span className="flex flex-col leading-tight text-left">
+                  <span className="text-sm font-semibold">Explore Projects</span>
+                  <span className="text-[10px] font-mono opacity-85">Interactive 3D Desk</span>
+                </span>
+                <ArrowUpRight className="w-4 h-4 ml-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
 
               <Link
@@ -175,32 +191,6 @@ export default function HomePage() {
               >
                 <BookOpen className="w-4 h-4 text-[#5C3B88] dark:text-[#C4B5FD]" aria-hidden="true" />
                 <span>Read My Blogs</span>
-              </Link>
-
-              {/* Cute Interactive 3D Desktop Shortcut Icon */}
-              <Link
-                href="/projects"
-                title="Open Interactive 3D Projects Desk"
-                aria-label="Open interactive 3D Projects desktop"
-                className="group inline-flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-[#F7E9E4]/95 dark:bg-[#211B32]/95 border border-[#DDB7CE] dark:border-[#584268] shadow-sm hover:shadow-md hover:border-[#9B7CE3] dark:hover:border-[#E7B4D0] motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
-              >
-                <span className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#EDE3FC] to-[#F7E5F0] dark:from-[#342747] dark:to-[#584268] border border-white/70 dark:border-[#A477A8]/50">
-                  <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-[#5C3B88] dark:text-[#E7B4D0]" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.9" />
-                    <path d="M8 20h8M12 16v4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-                    <circle cx="8" cy="10" r="1" fill="currentColor" />
-                    <path d="M11 10h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#7D58C9] dark:bg-[#E7B4D0] ring-2 ring-[#F7E9E4] dark:ring-[#211B32] animate-pulse" />
-                </span>
-                <span className="flex flex-col leading-tight pr-0.5">
-                  <span className="text-[11px] font-mono font-bold text-[#2E2042] dark:text-[#F7E9E4] group-hover:text-[#5C3B88] dark:group-hover:text-[#E7B4D0] transition-colors">
-                    3D Desk
-                  </span>
-                  <span className="text-[9.5px] font-mono text-[#6C588C] dark:text-[#C5BADB]">
-                    Interactive ↗
-                  </span>
-                </span>
               </Link>
             </div>
           </div>
@@ -291,72 +281,23 @@ export default function HomePage() {
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {techStack.map((tech) => (
-            <div
+            <a
               key={tech.name}
-              className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] motion-safe:hover:-translate-y-0.5 transition-all"
+              href={tech.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`Open ${tech.name} documentation`}
+              className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#1E172E] border border-[#E8DFFA] dark:border-[#34284D] shadow-sm text-xs sm:text-sm font-semibold text-[#2E2042] dark:text-[#F5F0FF] hover:border-[#B89CF8] dark:hover:border-[#9B7CE3] motion-safe:hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
             >
               {tech.icon}
               <span>{tech.name}</span>
-            </div>
+            </a>
           ))}
         </div>
       </section>
 
       {/* OPEN, UNBOXED BELOW-THE-FOLD SECTION */}
       <div id="portfolio-highlights" className="space-y-12 pt-2 sm:pt-4 scroll-mt-24">
-        {/* Selected Builds Preview */}
-        <section className="border-t border-[#E9E0FA] dark:border-[#2E2442] pt-10 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center space-x-2 text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD]">
-              <FolderGit2 className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD]" aria-hidden="true" />
-              <span>Selected Builds</span>
-            </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-[#5C3B88] dark:text-[#C4B5FD] hover:underline rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
-            >
-              <span>View all {projectsData.length} projects</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {featuredPreview.map((project) => (
-              <Link
-                key={project.id}
-                href="/projects"
-                className="group p-5 sm:p-6 rounded-3xl bg-white/90 dark:bg-[#1D172B] border border-[#E9E0FA] dark:border-[#32264A] hover:border-[#B89CF8] dark:hover:border-[#7D58C9] shadow-sm motion-safe:hover:-translate-y-0.5 transition-all space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CE3]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFE8FC] dark:bg-[#2C2142] text-[#5C3B88] dark:text-[#D8C7FC]">
-                    {project.category}
-                  </span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#7D58C9] dark:text-[#C4B5FD] transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h2 className="font-display text-lg sm:text-xl font-bold text-[#2E2042] dark:text-[#F5F0FF] group-hover:text-[#5C3B88] dark:group-hover:text-[#C4B5FD] transition-colors">
-                  {project.title}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#5A4E6E] dark:text-[#C5BADB] leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {project.techStack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F6F2FF] dark:bg-[#281F3D] text-[#4C3570] dark:text-[#D8C7FC] border border-[#E8DFFA] dark:border-[#3A2E54]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-t border-[#E9E0FA] dark:border-[#2E2442] pt-10">
           {/* Open editorial text column (no enclosing card box) */}
           <div className="lg:col-span-7 space-y-5">

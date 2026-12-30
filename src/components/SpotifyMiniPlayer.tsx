@@ -282,7 +282,18 @@ export function SpotifyMiniPlayer() {
       suppressNextClickRef.current = false;
       return;
     }
-    setPlaylistOpen((prev) => !prev);
+    setPlaylistOpen((prev) => {
+      const opening = !prev;
+      if (opening) {
+        setArmAngle(ARM_PLAY_ANGLE);
+        if (controllerRef.current?.play) {
+          controllerRef.current.play();
+        } else {
+          pendingPlayRef.current = true;
+        }
+      }
+      return opening;
+    });
   };
 
   // Draggable long tonearm handlers

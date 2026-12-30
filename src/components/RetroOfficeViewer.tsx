@@ -280,6 +280,11 @@ export function RetroOfficeViewer({
     setTheme(isDarkNow ? 'light' : 'dark');
   };
 
+  // Default /projects to Night Mode on load (user can still toggle via lamps or Sun/Moon button)
+  useEffect(() => {
+    setTheme('dark');
+  }, [setTheme]);
+
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [progress, setProgress] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState<string>('');
